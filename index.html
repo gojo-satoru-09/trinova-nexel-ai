@@ -203,6 +203,16 @@
       border-radius: 16px; padding: 20px; border: 1px solid var(--border);
     }
 
+    .diag-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #0d2240;
+      color: #e2e8f0;
+      font-size: 12px;
+      word-break: break-all;
+    }
+
     footer {
       background: var(--navy); color: #cbd5e1; padding: 28px 16px; text-align: center; font-size: 13px;
     }
@@ -222,7 +232,7 @@
       <nav class="nav-links">
         <a href="#about" data-i18n="navAbout">عن الشركة</a>
         <a href="#factories" data-i18n="navFactories">المصانع</a>
-        <a href="#ads" data-yt-open data-i18n="navAds">إعلانات المصانع</a>
+        <a href="https://youtube.com/@trinovanexelaiugcadsportfolio?si=f9EkvqfERCYnKF4Q" data-yt-direct data-i18n="navAds">إعلانات المصانع</a>
         <a href="#products" data-i18n="navProducts">المنتجات</a>
         <a href="#services" data-i18n="navServices">خدمات AI</a>
         <a href="#forms" data-i18n="navForms">الطلبات</a>
@@ -251,7 +261,7 @@
         منصة TRINOVA NEXEL AI لإنتاج الفيديوهات والصور الإعلانية ونشر منتجات المصانع والشركات حول العالم. تصل جميع استفسارات المشترين إليك أولاً لتنسيقها وتحويلها للمصنع باحتراف.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-yt" href="https://www.youtube.com/@trinovanexelaiugcadsportfolio" data-yt-open data-i18n="ytBanner">
+        <a class="btn btn-yt" href="https://youtube.com/@trinovanexelaiugcadsportfolio?si=f9EkvqfERCYnKF4Q" data-yt-direct data-i18n="ytBanner">
           اضغط على اليوتيوب لمشاهدة القناة الإعلانات لمصانع اللي قبل
         </a>
         <a class="btn btn-wa" href="https://wa.me/967784681260?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20TRINOVA%20NEXEL%20AI" rel="noopener noreferrer" data-i18n="waBtn">
@@ -388,9 +398,10 @@
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <a class="btn btn-wa" href="https://wa.me/967784681260" rel="noopener noreferrer">واتساب</a>
           <a class="btn btn-call" href="tel:+967784681260">اتصال</a>
-          <a class="btn btn-yt" href="https://www.youtube.com/@trinovanexelaiugcadsportfolio" data-yt-open>قناة اليوتيوب</a>
+          <a class="btn btn-yt" href="https://youtube.com/@trinovanexelaiugcadsportfolio?si=f9EkvqfERCYnKF4Q" data-yt-direct>قناة اليوتيوب</a>
         </div>
       </div>
+      <div class="diag-bar" id="linkDiag">جاري فحص الروابط...</div>
     </section>
   </main>
 
@@ -400,7 +411,7 @@
       <p id="modalDesc" style="color:var(--muted);font-size:14px;margin-bottom:14px;"></p>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <a id="modalWa" class="btn btn-wa" rel="noopener noreferrer">طلب معلومات عبر الوسيط (واتساب)</a>
-        <a class="btn btn-yt" href="https://www.youtube.com/@trinovanexelaiugcadsportfolio" data-yt-open>مشاهدة إعلانات القناة</a>
+        <a class="btn btn-yt" href="https://youtube.com/@trinovanexelaiugcadsportfolio?si=f9EkvqfERCYnKF4Q" data-yt-direct>مشاهدة إعلانات القناة</a>
         <button class="btn btn-outline" type="button" onclick="document.getElementById('factoryModal').classList.remove('open')">إغلاق</button>
       </div>
     </div>
@@ -411,7 +422,7 @@
   </footer>
 
   <script>
-    const YT_URL = "https://www.youtube.com/@trinovanexelaiugcadsportfolio";
+    const YT_CHANNEL_URL = "https://youtube.com/@trinovanexelaiugcadsportfolio?si=f9EkvqfERCYnKF4Q";
     const WA_PHONE = "967784681260";
 
     const adsData = [
@@ -587,13 +598,13 @@
       }
     };
 
-    function bindYouTubeLinks(root = document) {
-      root.querySelectorAll("[data-yt-open]").forEach(el => {
-        el.setAttribute("href", YT_URL);
+    function bindDirectYouTube(root = document) {
+      root.querySelectorAll("[data-yt-direct]").forEach(el => {
+        el.setAttribute("href", YT_CHANNEL_URL);
         el.removeAttribute("target");
         el.addEventListener("click", (ev) => {
           ev.preventDefault();
-          window.location.assign(YT_URL);
+          window.location.href = YT_CHANNEL_URL;
         });
       });
     }
@@ -604,7 +615,7 @@
         const msg = encodeURIComponent(`طلب معلومات/إعلان مشابه لـ: ${ad.factory} - ${ad.title}`);
         return `
           <article class="card">
-            <a class="yt-link" href="${YT_URL}" data-yt-open>
+            <a class="yt-link" href="${YT_CHANNEL_URL}" data-yt-direct>
               <div class="yt-thumb">
                 <div class="yt-play">▶</div>
                 <div class="yt-caption">اضغط على اليوتيوب لمشاهدة القناة الإعلانات لمصانع اللي قبل</div>
@@ -645,7 +656,17 @@
         `;
       }).join("");
 
-      bindYouTubeLinks(document);
+      bindDirectYouTube(document);
+      updateLinkDiag();
+    }
+
+    function updateLinkDiag() {
+      const ytCount = document.querySelectorAll("[data-yt-direct]").length;
+      const waCount = document.querySelectorAll('a[href^="https://wa.me/"]').length;
+      const el = document.getElementById("linkDiag");
+      if (el) {
+        el.textContent = `فحص الروابط: يوتيوب (${ytCount} روابط) → ${YT_CHANNEL_URL} | واتساب (${waCount} روابط) → +${WA_PHONE}`;
+      }
     }
 
     function openFactory(name, desc) {
