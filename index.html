@@ -3,1816 +3,700 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TRINOVA NEXEL AI — Global AI Advertising & B2B Factory Showcase</title>
-
-  <!-- Google Fonts: Cairo (Arabic) + Plus Jakarta Sans & Inter (Latin/Global) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Custom Brand Configuration -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              950: '#071120',
-              900: '#0B192C',
-              800: '#102542',
-              700: '#1A365D'
-            },
-            techblue: {
-              600: '#1D4ED8',
-              500: '#2563EB',
-              400: '#3B82F6'
-            },
-            cyanbrand: {
-              500: '#06B6D4',
-              400: '#22D3EE',
-              300: '#67E8F9'
-            },
-            slatebg: '#F1F5F9'
-          },
-          fontFamily: {
-            ar: ['Cairo', 'sans-serif'],
-            latin: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
-          },
-          boxShadow: {
-            glow: '0 0 35px rgba(6, 182, 212, 0.25)',
-            card: '0 12px 32px -12px rgba(7, 17, 32, 0.12)'
-          }
-        }
-      }
-    };
-  </script>
-
+  <title>TRINOVA NEXEL AI — Global Industrial & AI Ad Platform</title>
   <style>
-    /* Base typography switching by language direction */
-    html[lang="ar"] body {
-      font-family: 'Cairo', sans-serif;
-    }
-    html:not([lang="ar"]) body {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    :root {
+      --navy: #071326;
+      --navy-2: #0d2240;
+      --blue: #1d63ed;
+      --teal: #0ea5a4;
+      --cyan: #22d3ee;
+      --white: #ffffff;
+      --surface: #f4f8fc;
+      --card: #ffffff;
+      --text: #0b192c;
+      --muted: #4b607a;
+      --border: #d7e3f0;
+      --yt: #dc2626;
+      --wa: #16a34a;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-text: #9a3412;
     }
 
-    /* Smooth scrolling and clean overflow prevention for Android Chrome */
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      overflow-x: hidden;
-      background-color: #F8FAFC;
-      color: #0B192C;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      line-height: 1.65;
     }
 
-    /* Glassmorphism header */
-    .glass-nav {
-      background: rgba(7, 17, 32, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(34, 211, 238, 0.14);
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 19, 38, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+      color: var(--white);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .brand-mark {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 18px;
+    }
+    .brand-name { font-weight: 900; font-size: 15px; letter-spacing: 0.4px; }
+    .brand-tag { font-size: 11px; color: var(--cyan); font-weight: 700; }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-links a {
+      color: #dbeafe;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .nav-links a:hover { background: rgba(14, 165, 164, 0.22); color: #fff; }
+
+    .lang-box select {
+      background: var(--navy-2);
+      color: #fff;
+      border: 1px solid var(--cyan);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    /* Hero subtle animated grid */
-    .hero-grid {
-      background-image:
-        linear-gradient(to right, rgba(34, 211, 238, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
-      background-size: 40px 40px;
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 80% 20%, rgba(14,165,164,0.28), transparent 55%),
+                  linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: var(--white);
+      padding: 44px 16px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    .hero h1 { font-size: clamp(24px, 4vw, 40px); font-weight: 900; margin-bottom: 12px; }
+    .hero p { color: #cbd5e1; max-width: 780px; margin-bottom: 20px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; border: none; cursor: pointer;
+      border-radius: 10px; padding: 11px 16px; font-weight: 700; font-size: 14px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, var(--blue), var(--teal)); color: #fff; }
+    .btn-yt { background: var(--yt); color: #fff; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-call { background: var(--navy-2); color: #fff; border: 1px solid var(--cyan); }
+    .btn-outline { background: transparent; color: var(--navy); border: 1.5px solid var(--blue); }
+
+    section { padding: 36px 0; }
+    .sec-head { margin-bottom: 18px; }
+    .sec-head h2 { font-size: 24px; color: var(--navy); font-weight: 900; }
+    .sec-head p { color: var(--muted); font-size: 14px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(7,19,38,0.05);
+    }
+    .card-body { padding: 16px; }
+
+    /* YouTube Ad Card */
+    .yt-link { display: block; text-decoration: none; color: #fff; }
+    .yt-thumb {
+      background: linear-gradient(145deg, #060d1a, #112647);
+      min-height: 190px;
+      padding: 20px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 10px;
+    }
+    .yt-play {
+      width: 62px; height: 44px; border-radius: 12px;
+      background: var(--yt); display: grid; place-items: center; font-size: 20px; font-weight: 900;
+    }
+    .yt-caption { font-size: 14px; font-weight: 800; max-width: 360px; }
+
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px;
+      background: #e0f2fe; color: #0369a1; margin-bottom: 8px;
+    }
+    .badge-med { background: #fef3c7; color: #92400e; }
+
+    .card-actions {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 0 16px 16px;
     }
 
-    /* Lightweight view transition */
-    .view-section {
+    /* Compliance Banner */
+    .medical-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    /* Forms */
+    form { display: grid; gap: 12px; }
+    label { font-size: 13px; font-weight: 700; color: var(--navy); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+    .status-msg {
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ecfeff;
+      border: 1px solid #67e8f9;
+      color: #0e7490;
       display: none;
-      animation: fadeSlideIn 0.35s ease forwards;
-    }
-    .view-section.active {
-      display: block;
-    }
-    @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
-    /* Hover lift micro-interaction */
-    .hover-lift {
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(7,19,38,0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
     }
-    .hover-lift:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 36px -14px rgba(7, 17, 32, 0.18);
-    }
-    .gradient-text {
-      background: linear-gradient(135deg, #FFFFFF 0%, #67E8F9 52%, #22D3EE 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #1D4ED8 0%, #06B6D4 100%);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-    }
-    .btn-primary:hover {
-      box-shadow: 0 10px 26px rgba(6, 182, 212, 0.38);
-      transform: translateY(-1px);
-    }
-    .btn-primary:active {
-      transform: scale(0.98);
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; color: var(--text); max-width: 540px; width: 100%;
+      border-radius: 16px; padding: 20px; border: 1px solid var(--border);
     }
 
-    /* Hide scrollbar for horizontal category pills on mobile */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    footer {
+      background: var(--navy); color: #cbd5e1; padding: 28px 16px; text-align: center; font-size: 13px;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-cyanbrand-500 selection:text-navy-950">
-
-  <!-- ==================== GLOBAL STICKY HEADER ==================== -->
-  <header class="glass-nav fixed top-0 inset-x-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
-        <!-- Brand Logo -->
-        <button onclick="navigate('home')" class="flex items-center gap-2.5 text-start shrink-0 focus:outline-none">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-techblue-600 to-cyanbrand-400 flex items-center justify-center shadow-glow">
-            <!-- Custom Geometric AI Brand SVG -->
-            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
-              <circle cx="12" cy="12" r="3"></circle>
-              <line x1="12" y1="2" x2="12" y2="9"></line>
-            </svg>
-          </div>
-          <div class="leading-tight">
-            <span class="block text-white font-extrabold text-sm sm:text-base tracking-wide">TRINOVA NEXEL</span>
-            <span class="block text-cyanbrand-400 font-bold text-[10px] sm:text-xs tracking-[0.22em]">AI PLATFORM</span>
-          </div>
-        </button>
-
-        <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-200">
-          <button onclick="navigate('home')" data-nav="home" class="nav-link px-3 py-2 rounded-lg hover:text-cyanbrand-400 transition" data-i18n="nav_home">الرئيسية</button>
-          <button onclick="navigate('about')" data-nav="about" class="nav-link px-3 py-2 rounded-lg hover:text-cyanbrand-400 transition" data-i18n="nav_about">عن الشركة</button>
-          <button onclick="navigate('factories')" data-nav="factories" class="nav-link px-3 py-2 rounded-lg hover:text-cyanbrand-400 transition" data-i18n="nav_factories">المصانع</button>
-          <button onclick="navigate('products')" data-nav="products" class="nav-link px-3 py-2 rounded-lg hover:text-cyanbrand-400 transition" data-i18n="nav_products">المنتجات والإعلانات</button>
-          <button onclick="navigate('services')" data-nav="services" class="nav-link px-3 py-2 rounded-lg hover:text-cyanbrand-400 transition" data-i18n="nav_services">خدمات AI والباقات</button>
-          <button onclick="navigate('contact')" data-nav="contact" class="nav-link px-3 py-2 rounded-lg hover:text-cyanbrand-400 transition" data-i18n="nav_contact">تواصل معنا</button>
-          <button onclick="navigate('admin')" data-nav="admin" class="nav-link px-3 py-2 rounded-lg text-cyanbrand-300/80 hover:text-cyanbrand-400 transition text-xs font-bold border border-cyanbrand-400/20 ms-1" data-i18n="nav_admin">لوحة الإدارة</button>
-        </nav>
-
-        <!-- Right Controls: Language Switcher + CTA + Mobile Menu -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <!-- Language Selector (Prominent on Mobile & Desktop) -->
-          <div class="relative">
-            <select id="langSwitcher" onchange="setLanguage(this.value)" aria-label="Language"
-              class="appearance-none bg-navy-800/90 text-white border border-cyanbrand-400/30 rounded-xl px-2.5 sm:px-3 py-2 pe-7 text-xs sm:text-sm font-semibold cursor-pointer focus:outline-none focus:border-cyanbrand-400 transition">
-              <option value="ar">العربية</option>
-              <option value="en">EN</option>
-              <option value="fr">FR</option>
-              <option value="zh">中文</option>
-            </select>
-            <svg class="w-4 h-4 text-cyanbrand-400 pointer-events-none absolute top-1/2 -translate-y-1/2 end-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </div>
-
-          <!-- Desktop CTA -->
-          <button onclick="navigate('register')" class="hidden sm:inline-flex items-center gap-1.5 btn-primary text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl" data-i18n="nav_register_cta">
-            طلب إعلان جديد
-          </button>
-
-          <!-- Mobile Hamburger -->
-          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu"
-            class="lg:hidden p-2.5 rounded-xl bg-navy-800/90 text-white border border-white/10 hover:border-cyanbrand-400/40 transition">
-            <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-            <svg id="closeMenuIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
-          </button>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#home">
+        <div class="brand-mark">T</div>
+        <div>
+          <div class="brand-name">TRINOVA NEXEL AI</div>
+          <div class="brand-tag" data-i18n="brandTag">منصة إعلانات المصانع والشركات العالمية</div>
         </div>
-      </div>
-    </div>
+      </a>
 
-    <!-- Mobile Drawer Menu -->
-    <div id="mobileMenu" class="hidden lg:hidden bg-navy-950/98 border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
-      <button onclick="navigate('home'); toggleMobileMenu(false)" class="block w-full text-start px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 transition" data-i18n="nav_home">الرئيسية</button>
-      <button onclick="navigate('about'); toggleMobileMenu(false)" class="block w-full text-start px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 transition" data-i18n="nav_about">عن الشركة</button>
-      <button onclick="navigate('factories'); toggleMobileMenu(false)" class="block w-full text-start px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 transition" data-i18n="nav_factories">المصانع</button>
-      <button onclick="navigate('products'); toggleMobileMenu(false)" class="block w-full text-start px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 transition" data-i18n="nav_products">المنتجات والإعلانات</button>
-      <button onclick="navigate('services'); toggleMobileMenu(false)" class="block w-full text-start px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 transition" data-i18n="nav_services">خدمات AI والباقات</button>
-      <button onclick="navigate('contact'); toggleMobileMenu(false)" class="block w-full text-start px-4 py-3 rounded-xl text-slate-100 font-semibold hover:bg-navy-800 transition" data-i18n="nav_contact">تواصل معنا</button>
-      <button onclick="navigate('admin'); toggleMobileMenu(false)" class="block w-full text-start px-4 py-3 rounded-xl text-cyanbrand-300 font-bold hover:bg-navy-800 border border-cyanbrand-400/20 transition" data-i18n="nav_admin">لوحة الإدارة</button>
-      <div class="pt-2 grid grid-cols-2 gap-2">
-        <button onclick="navigate('register'); toggleMobileMenu(false)" class="btn-primary text-white text-sm font-bold py-3 px-3 rounded-xl text-center" data-i18n="nav_register_cta">طلب إعلان جديد</button>
-        <button onclick="openInquiryModal(); toggleMobileMenu(false)" class="bg-navy-800 border border-cyanbrand-400/30 text-cyanbrand-300 text-sm font-bold py-3 px-3 rounded-xl text-center" data-i18n="buyer_inquiry_btn">استفسار مشتري</button>
+      <nav class="nav-links">
+        <a href="#about" data-i18n="navAbout">عن الشركة</a>
+        <a href="#factories" data-i18n="navFactories">المصانع</a>
+        <a href="#ads" data-i18n="navAds">إعلانات المصانع</a>
+        <a href="#products" data-i18n="navProducts">المنتجات</a>
+        <a href="#services" data-i18n="navServices">خدمات AI</a>
+        <a href="#forms" data-i18n="navForms">الطلبات</a>
+        <a href="#contact" data-i18n="navContact">تواصل معنا</a>
+      </nav>
+
+      <div class="lang-box">
+        <select id="langSelect" aria-label="Language Selector">
+          <option value="ar">العربية (AR)</option>
+          <option value="en">English (EN)</option>
+          <option value="zh">中文 (ZH)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="es">Español (ES)</option>
+          <option value="de">Deutsch (DE)</option>
+          <option value="ru">Русский (RU)</option>
+          <option value="ja">日本語 (JA)</option>
+        </select>
       </div>
     </div>
   </header>
 
-  <!-- Main SPA Container -->
-  <main class="pt-16 sm:pt-20 min-h-screen">
+  <section id="home" class="hero">
+    <div class="container">
+      <h1 data-i18n="heroTitle">إعلانات ذكاء اصطناعي تربط المصانع العالمية بالمشترين</h1>
+      <p data-i18n="heroDesc">
+        منصة TRINOVA NEXEL AI لإنتاج الفيديوهات والصور الإعلانية ونشر منتجات المصانع والشركات حول العالم. تصل جميع استفسارات المشترين إليك أولاً لتنسيقها وتحويلها للمصنع باحتراف.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-yt" href="https://youtube.com/@trinovanexelaiugcadsportfolio?si=g4gvJp8A7NKbx74f" target="_blank" rel="noopener noreferrer" data-i18n="ytBanner">
+          اضغط على اليوتيوب لمشاهدة القناة الإعلانات لمصانع اللي قبل
+        </a>
+        <a class="btn btn-wa" href="https://wa.me/967784681260?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20TRINOVA%20NEXEL%20AI" target="_blank" rel="noopener noreferrer" data-i18n="waBtn">
+          واتساب مباشر
+        </a>
+        <a class="btn btn-call" href="tel:+967784681260" data-i18n="callBtn">
+          اتصال مباشر
+        </a>
+      </div>
+    </div>
+  </section>
 
-    <!-- ==================== 1. HOME VIEW ==================== -->
-    <section id="view-home" class="view-section active">
-      <!-- Hero Section -->
-      <div class="relative bg-navy-950 text-white overflow-hidden">
-        <div class="absolute inset-0 hero-grid opacity-80"></div>
-        <div class="absolute -top-24 -end-24 w-96 h-96 bg-cyanbrand-500/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -start-24 w-96 h-96 bg-techblue-600/25 rounded-full blur-3xl pointer-events-none"></div>
+  <main class="container">
+    <!-- تعريف بالشركة -->
+    <section id="about">
+      <div class="sec-head">
+        <h2 data-i18n="aboutTitle">تعريف بالشركة وآلية الوساطة</h2>
+        <p data-i18n="aboutDesc">
+          نستقبل طلبات المصانع، نراجع البيانات والمنتجات، نصمم إعلانات AI بعد الموافقة، ونستقبل طلبات المشترين والمستشفيات والموزعين أولاً قبل تحويلها للمصنع.
+        </p>
+      </div>
+    </section>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
-          <div class="max-w-3xl">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyanbrand-500/10 border border-cyanbrand-400/30 text-cyanbrand-300 text-xs sm:text-sm font-bold mb-6">
-              <span class="w-2 h-2 rounded-full bg-cyanbrand-400 animate-pulse"></span>
-              <span data-i18n="hero_badge">منصة عالمية للتسويق والإعلانات بالذكاء الاصطناعي</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.18] tracking-tight mb-6 gradient-text" data-i18n="hero_title">
-              منصة الإعلانات العالمية بالذكاء الاصطناعي وعرض المصانع B2B
-            </h1>
-
-            <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl" data-i18n="hero_subtitle">
-              نربط المصانع والشركات من جميع دول العالم بالمشترين والمستشفيات والموزعين. نصمم إعلاناتك الاحترافية بالذكاء الاصطناعي، ننشرها بعد موافقتك، وندير جميع استفسارات العملاء مباشرة عبر فريقنا لضمان أعلى موثوقية.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-3.5">
-              <button onclick="navigate('register')" class="btn-primary text-white font-bold text-base px-7 py-4 rounded-2xl shadow-glow flex items-center justify-center gap-2">
-                <span data-i18n="hero_cta_primary">سجّل مصنعك الآن</span>
-                <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
-              </button>
-              <button onclick="navigate('products')" class="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-base px-7 py-4 rounded-2xl transition flex items-center justify-center gap-2" data-i18n="hero_cta_secondary">
-                استكشف المنتجات والإعلانات
-              </button>
-            </div>
-          </div>
-
-          <!-- Key Stats Row -->
-          <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-            <div class="bg-navy-900/80 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
-              <div class="text-2xl sm:text-3xl font-black text-cyanbrand-400">120+</div>
-              <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_countries">دولة وسوق مستهدف</div>
-            </div>
-            <div class="bg-navy-900/80 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
-              <div class="text-2xl sm:text-3xl font-black text-white">450+</div>
-              <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_factories">مصنع وشركة معتمدة</div>
-            </div>
-            <div class="bg-navy-900/80 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
-              <div class="text-2xl sm:text-3xl font-black text-cyanbrand-400">2,400+</div>
-              <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_ads">إعلان ومنتج مصمم بـ AI</div>
-            </div>
-            <div class="bg-navy-900/80 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
-              <div class="text-2xl sm:text-3xl font-black text-white">100%</div>
-              <div class="text-xs sm:text-sm text-slate-300 mt-1" data-i18n="stat_intermediary">مراجعة وإشراف مباشر</div>
-            </div>
-          </div>
-        </div>
+    <!-- إعلانات المصانع (يوتيوب فقط في منطقة العرض) -->
+    <section id="ads">
+      <div class="sec-head">
+        <h2 data-i18n="adsTitle">إعلانات المصانع (معرض يوتيوب المباشر)</h2>
+        <p data-i18n="adsDesc">الضغط على منطقة الإعلان يفتح قناة يوتيوب مباشرة؛ وأزرار التواصل مستقلة تماماً.</p>
       </div>
 
-      <!-- How It Works (4-Step Workflow) -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-techblue-600 font-bold text-xs sm:text-sm uppercase tracking-widest" data-i18n="workflow_eyebrow">آلية العمل الاحترافية</span>
-          <h2 class="text-2xl sm:text-4xl font-black text-navy-900 mt-2" data-i18n="workflow_title">كيف تعمل منصة TRINOVA NEXEL AI؟</h2>
-          <p class="text-slate-600 mt-3 text-sm sm:text-base" data-i18n="workflow_subtitle">نظام وساطة تسويقية متكامل يضمن جودة الإعلانات وحماية حقوق المصانع والمشترين.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Step 1 -->
-          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card hover-lift">
-            <div class="w-12 h-12 rounded-2xl bg-navy-900 text-cyanbrand-400 font-black text-xl flex items-center justify-center mb-4">01</div>
-            <h3 class="font-bold text-lg text-navy-900 mb-2" data-i18n="step1_title">إرسال بيانات المصنع</h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-i18n="step1_desc">يسجل المصنع من أي دولة ويرسل معلوماته ومنتجاته وصوره وفيديوهاته الأولية.</p>
-          </div>
-          <!-- Step 2 -->
-          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card hover-lift">
-            <div class="w-12 h-12 rounded-2xl bg-techblue-600 text-white font-black text-xl flex items-center justify-center mb-4">02</div>
-            <h3 class="font-bold text-lg text-navy-900 mb-2" data-i18n="step2_title">المراجعة وتصميم AI</h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-i18n="step2_desc">نراجع الطلب (مع تدقيق خاص للمنتجات الطبية) ونصمم إعلانات وفيديوهات احترافية بالذكاء الاصطناعي.</p>
-          </div>
-          <!-- Step 3 -->
-          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card hover-lift">
-            <div class="w-12 h-12 rounded-2xl bg-cyanbrand-500 text-navy-950 font-black text-xl flex items-center justify-center mb-4">03</div>
-            <h3 class="font-bold text-lg text-navy-900 mb-2" data-i18n="step3_title">النشر بعد الموافقة</h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-i18n="step3_desc">بعد اعتماد المصنع للتصميم النهائي، ننشر المنتجات والإعلانات على المنصة بلغات متعددة.</p>
-          </div>
-          <!-- Step 4 -->
-          <div class="bg-navy-950 text-white rounded-3xl p-6 border border-cyanbrand-400/30 shadow-card hover-lift">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-techblue-600 to-cyanbrand-400 text-white font-black text-xl flex items-center justify-center mb-4">04</div>
-            <h3 class="font-bold text-lg text-white mb-2" data-i18n="step4_title">تصلنا الطلبات أولاً</h3>
-            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="step4_desc">عندما يهتم مشتري أو مستشفى بمنتج، تصل رسالته إلى إدارة TRINOVA NEXEL AI أولاً لتحويلها للمصنع.</p>
-          </div>
-        </div>
+      <div class="medical-box" data-i18n="medicalNote">
+        تنبيه مراجعة الإعلانات الطبية: تخضع إعلانات المنتجات الطبية وزراعة العظام لمراجعة امتثال قبل النشر، ولا تُنشر ادعاءات علاجية غير مثبتة أو شهادات وهمية.
       </div>
 
-      <!-- Featured Medical Compliance Banner on Home -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 rounded-3xl p-6 sm:p-10 text-white border border-cyanbrand-400/20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div class="space-y-2 max-w-2xl">
-            <div class="inline-flex items-center gap-2 text-cyanbrand-400 font-bold text-xs sm:text-sm">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
-              <span data-i18n="med_banner_badge">الالتزام والامتثال للإعلانات الطبية</span>
-            </div>
-            <h3 class="text-xl sm:text-2xl font-extrabold" data-i18n="med_banner_title">مراجعة دقيقة للمنتجات الطبية وزراعة العظام قبل النشر</h3>
-            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="med_banner_desc">نلتزم بعدم نشر أي ادعاءات طبية غير مثبتة أو شهادات وهمية. تخضع كافة الإعلانات الطبية لمراجعة يدوية للتأكد من مطابقتها للأنظمة المعمول بها.</p>
-          </div>
-          <button onclick="navigate('about')" class="shrink-0 bg-cyanbrand-500 hover:bg-cyanbrand-400 text-navy-950 font-bold text-sm px-6 py-3.5 rounded-2xl transition" data-i18n="med_banner_btn">
-            اقرأ سياستنا الكاملة
-          </button>
+      <div class="grid-2" id="adsGrid"></div>
+    </section>
+
+    <!-- جميع المصانع -->
+    <section id="factories">
+      <div class="sec-head">
+        <h2 data-i18n="factoriesTitle">جميع المصانع والشركات</h2>
+        <p data-i18n="factoriesDesc">افتح صفحة مستقلة لأي مصنع للاطلاع على منتجاته وإرسال طلب عبر الوسيط.</p>
+      </div>
+      <div class="grid-3" id="factoriesGrid"></div>
+    </section>
+
+    <!-- المنتجات -->
+    <section id="products">
+      <div class="sec-head">
+        <h2 data-i18n="productsTitle">المنتجات المعتمدة</h2>
+        <p data-i18n="productsDesc">اطلب عرض سعر أو معلومات لأي منتج لتصل إلى إدارة TRINOVA NEXEL AI أولاً.</p>
+      </div>
+      <div class="grid-3" id="productsGrid"></div>
+    </section>
+
+    <!-- خدمات الذكاء الاصطناعي -->
+    <section id="services">
+      <div class="sec-head">
+        <h2 data-i18n="servicesTitle">خدمات تصميم الإعلانات بالذكاء الاصطناعي والباقات</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card card-body">
+          <span class="badge">AI Video</span>
+          <h3>إنتاج فيديوهات UGC وإعلانات مصانع</h3>
+          <p style="color:var(--muted);font-size:14px;">سيناريوهات متعددة اللغات، مشاهد منتجات، ومونتاج جاهز للحملات.</p>
+        </div>
+        <div class="card card-body">
+          <span class="badge">Visuals</span>
+          <h3>صور وهويات بصرية للمنتجات</h3>
+          <p style="color:var(--muted);font-size:14px;">عرض منتجات صناعية وطبية بدقة عالية دون تغيير مواصفات المنتج.</p>
+        </div>
+        <div class="card card-body">
+          <span class="badge">Brokerage</span>
+          <h3>إدارة استفسارات المشترين والتحويل</h3>
+          <p style="color:var(--muted);font-size:14px;">استقبال طلبات المستشفيات والموزعين وتنسيقها مع المصانع.</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 2. ABOUT US VIEW ==================== -->
-    <section id="view-about" class="view-section">
-      <div class="bg-navy-950 text-white py-14 sm:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="text-cyanbrand-400 font-bold text-xs sm:text-sm uppercase tracking-widest" data-i18n="about_eyebrow">عن المنصة</span>
-          <h1 class="text-3xl sm:text-5xl font-black mt-2 mb-4" data-i18n="about_title">نعيد تعريف التسويق الصناعي العالمي بالذكاء الاصطناعي</h1>
-          <p class="text-slate-300 max-w-3xl text-base sm:text-lg leading-relaxed" data-i18n="about_intro">
-            TRINOVA NEXEL AI هي منصة عالمية مفتوحة لجميع المصانع والشركات دون الاقتصار على قطاع معين، تعمل كوسيط تسويقي وتقني ذكي يجمع بين قوة الإعلان بالذكاء الاصطناعي وإدارة التواصل المباشر بين المصانع والمشترين.
-          </p>
-        </div>
+    <!-- النماذج: طلب إعلان / طلب تعاون / استفسار مشترين -->
+    <section id="forms">
+      <div class="sec-head">
+        <h2 data-i18n="formsTitle">طلبات التعاون والإعلانات واستفسارات المشترين</h2>
+        <p data-i18n="formsDesc">ملاحظة: هذه النسخة تحفظ الطلب محلياً على جهازك مؤقتاً لحين ربط قاعدة بيانات Supabase في الخطوة القادمة.</p>
       </div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-card">
-            <h3 class="font-extrabold text-xl text-navy-900 mb-3" data-i18n="about_vision_title">رؤيتنا العالمية</h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-i18n="about_vision_desc">بناء أكبر جسر رقمي متعدد اللغات لتمكين المصانع حول العالم من الوصول إلى أسواق جديدة بإعلانات عالية الجودة وتكلفة ذكية.</p>
-          </div>
-          <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-card">
-            <h3 class="font-extrabold text-xl text-navy-900 mb-3" data-i18n="about_model_title">نموذج الوساطة الآمن</h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-i18n="about_model_desc">تصل كافة استفسارات المشترين والموزعين والمستشفيات إلى إدارة المنصة أولاً، ثم نقوم بتدقيقها وتحويلها للمصنع المعني لضمان جدية الصفقات.</p>
-          </div>
-          <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-card">
-            <h3 class="font-extrabold text-xl text-navy-900 mb-3" data-i18n="about_ai_title">قوة الإنتاج بـ AI</h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-i18n="about_ai_desc">نحول صور المنتجات البسيطة ومعلومات المصنع إلى حملات بصرية وفيديوهات إعلانية فاخرة جاهزة للنشر العالمي.</p>
-          </div>
+      <div class="grid-3">
+        <div class="card card-body">
+          <h3>طلب إعلان جديد</h3>
+          <form onsubmit="submitLead(event, 'طلب إعلان جديد', 'adStatus')">
+            <label>اسم المصنع / الشركة</label>
+            <input required type="text" name="company" />
+            <label>القطاع (صناعي / طبي / تجاري)</label>
+            <select name="sector">
+              <option value="industrial">صناعي / عام</option>
+              <option value="medical">طبي / زراعة عظام (مراجعة إلزامية)</option>
+            </select>
+            <label>تفاصيل الإعلان</label>
+            <textarea required rows="3" name="details"></textarea>
+            <button class="btn btn-primary" type="submit">إرسال الطلب</button>
+            <div class="status-msg" id="adStatus"></div>
+          </form>
         </div>
 
-        <!-- Medical Ads Compliance Policy Banner -->
-        <div class="bg-amber-50 border-2 border-amber-300 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5 items-start">
-          <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path></svg>
-          </div>
-          <div>
-            <h3 class="font-extrabold text-lg sm:text-xl text-amber-950 mb-2" data-i18n="policy_title">سياسة الامتثال للإعلانات الطبية والمنتجات الحساسة</h3>
-            <p class="text-amber-900 text-sm leading-relaxed" data-i18n="policy_desc">
-              نظراً لاحتواء المنصة على منتجات طبية وزراعة عظام وأجهزة مستشفيات، تلتزم TRINOVA NEXEL AI بمراجعة يدوية إلزامية لجميع الإعلانات الطبية قبل نشرها. يُمنع نشر أي ادعاءات طبية غير مثبتة أو شهادات عملاء وهمية، ويجب الالتزام بالأنظمة التنظيمية في الأسواق المستهدفة.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. FACTORIES DIRECTORY VIEW ==================== -->
-    <section id="view-factories" class="view-section">
-      <div class="bg-navy-950 text-white py-12 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span class="text-cyanbrand-400 font-bold text-xs sm:text-sm uppercase tracking-widest" data-i18n="factories_eyebrow">دليل المصانع العالمية</span>
-            <h1 class="text-3xl sm:text-4xl font-black mt-2" data-i18n="factories_title">المصانع والشركات المعتمدة</h1>
-          </div>
-          <button onclick="navigate('register')" class="btn-primary text-white text-sm font-bold px-5 py-3 rounded-xl self-start md:self-auto" data-i18n="hero_cta_primary">سجّل مصنعك الآن</button>
-        </div>
-      </div>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div id="factoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 3B. FACTORY DETAIL VIEW ==================== -->
-    <section id="view-factory-detail" class="view-section">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <button onclick="navigate('factories')" class="inline-flex items-center gap-2 text-sm font-bold text-techblue-600 hover:text-navy-900 mb-6 transition">
-          <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
-          <span data-i18n="back_to_factories">العودة إلى دليل المصانع</span>
-        </button>
-        <div id="factoryDetailContainer"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. PRODUCTS & AI ADS SHOWCASE VIEW ==================== -->
-    <section id="view-products" class="view-section">
-      <div class="bg-navy-950 text-white py-12 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="text-cyanbrand-400 font-bold text-xs sm:text-sm uppercase tracking-widest" data-i18n="products_eyebrow">معرض الإعلانات والمنتجات</span>
-          <h1 class="text-3xl sm:text-4xl font-black mt-2 mb-3" data-i18n="products_title">منتجات وإعلانات مصممة بالذكاء الاصطناعي</h1>
-          <p class="text-slate-300 text-sm sm:text-base max-w-2xl" data-i18n="products_subtitle">تصفح الإعلانات المعتمدة حسب القطاع. تخضع كافة المنتجات الطبية لمراجعة امتثال قبل النشر.</p>
-
-          <!-- Filter Pills -->
-          <div id="productFilters" class="mt-7 flex gap-2 overflow-x-auto no-scrollbar pb-1">
-            <button onclick="filterProducts('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyanbrand-500 text-navy-950 shrink-0 transition" data-i18n="cat_all">الكل</button>
-            <button onclick="filterProducts('medical')" data-filter="medical" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 hover:bg-navy-700 shrink-0 transition" data-i18n="cat_medical">المنتجات الطبية</button>
-            <button onclick="filterProducts('industrial')" data-filter="industrial" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 hover:bg-navy-700 shrink-0 transition" data-i18n="cat_industrial">المعدات الصناعية</button>
-            <button onclick="filterProducts('energy')" data-filter="energy" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 hover:bg-navy-700 shrink-0 transition" data-i18n="cat_energy">الطاقة المتجددة</button>
-            <button onclick="filterProducts('consumer')" data-filter="consumer" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 hover:bg-navy-700 shrink-0 transition" data-i18n="cat_consumer">التغليف والمستهلك</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. AI SERVICES & PACKAGES VIEW ==================== -->
-    <section id="view-services" class="view-section">
-      <div class="bg-navy-950 text-white py-12 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="text-cyanbrand-400 font-bold text-xs sm:text-sm uppercase tracking-widest" data-i18n="services_eyebrow">الخدمات والباقات</span>
-          <h1 class="text-3xl sm:text-4xl font-black mt-2 mb-3" data-i18n="services_title">خدمات تصميم الإعلانات بالذكاء الاصطناعي</h1>
-          <p class="text-slate-300 text-sm sm:text-base max-w-2xl" data-i18n="services_subtitle">باقات مرنة مصممة للمصانع والشركات العالمية للوصول إلى المشترين بجاذبية بصرية استثنائية.</p>
-        </div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
-        <!-- Service Pillars -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card">
-            <div class="w-12 h-12 rounded-2xl bg-techblue-600/10 text-techblue-600 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-            </div>
-            <h3 class="font-extrabold text-lg text-navy-900 mb-2" data-i18n="srv1_title">تصميم صور إعلانية بـ AI</h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-i18n="srv1_desc">إخراج بصري سينمائي لمنتجات المصنع بجودة استوديوهات عالمية مع نصوص إعلانية مقنعة.</p>
-          </div>
-          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card">
-            <div class="w-12 h-12 rounded-2xl bg-cyanbrand-500/10 text-cyanbrand-500 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-            </div>
-            <h3 class="font-extrabold text-lg text-navy-900 mb-2" data-i18n="srv2_title">إنتاج فيديوهات تجارية</h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-i18n="srv2_desc">فيديوهات ترويجية قصيرة ومتوسطة جاهزة لمنصات الأعمال B2B ووسائل التواصل العالمية.</p>
-          </div>
-          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card">
-            <div class="w-12 h-12 rounded-2xl bg-navy-900/10 text-navy-900 flex items-center justify-center mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
-            </div>
-            <h3 class="font-extrabold text-lg text-navy-900 mb-2" data-i18n="srv3_title">نشر وترجمة متعددة اللغات</h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-i18n="srv3_desc">ترجمة احترافية لبيانات منتجاتك وعرضها للعملاء والموزعين في أسواق آسيا وأوروبا والشرق الأوسط.</p>
-          </div>
+        <div class="card card-body">
+          <h3>طلب تعاون تجاري (مصانع)</h3>
+          <form onsubmit="submitLead(event, 'طلب تعاون تجاري', 'partnerStatus')">
+            <label>اسم المصنع والدولة</label>
+            <input required type="text" name="company" />
+            <label>رابط المنتجات أو الكتالوج</label>
+            <input type="url" name="link" placeholder="https://" />
+            <label>نبذة عن المنتجات</label>
+            <textarea required rows="3" name="details"></textarea>
+            <button class="btn btn-primary" type="submit">إرسال طلب التعاون</button>
+            <div class="status-msg" id="partnerStatus"></div>
+          </form>
         </div>
 
-        <!-- 3 Pricing Tiers -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          <!-- Starter -->
-          <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-card flex flex-col">
-            <h3 class="font-extrabold text-xl text-navy-900" data-i18n="pkg1_name">باقة البداية (Starter)</h3>
-            <div class="mt-4 mb-6">
-              <span class="text-4xl font-black text-navy-950">$290</span>
-              <span class="text-slate-500 text-sm" data-i18n="pkg_period">/ حملة</span>
-            </div>
-            <ul class="space-y-3 text-sm text-slate-600 mb-8 flex-1">
-              <li class="flex gap-2"><span class="text-cyanbrand-500 font-bold">✓</span><span data-i18n="pkg1_f1">تصميم 5 إعلانات صور بـ AI</span></li>
-              <li class="flex gap-2"><span class="text-cyanbrand-500 font-bold">✓</span><span data-i18n="pkg1_f2">صفحة عرض مصنع على المنصة</span></li>
-              <li class="flex gap-2"><span class="text-cyanbrand-500 font-bold">✓</span><span data-i18n="pkg1_f3">نشر بلغة العربية والإنجليزية</span></li>
-              <li class="flex gap-2"><span class="text-cyanbrand-500 font-bold">✓</span><span data-i18n="pkg1_f4">تحويل استفسارات المشترين إليك</span></li>
-            </ul>
-            <button onclick="selectPackage('Starter')" class="w-full py-3.5 rounded-2xl border-2 border-navy-900 text-navy-900 font-bold hover:bg-navy-900 hover:text-white transition" data-i18n="pkg_btn">اطلب هذه الباقة</button>
-          </div>
-
-          <!-- Global Pro (Featured) -->
-          <div class="bg-navy-950 text-white rounded-3xl p-7 border-2 border-cyanbrand-400 shadow-glow flex flex-col relative">
-            <span class="absolute -top-3.5 start-6 bg-cyanbrand-400 text-navy-950 text-xs font-black px-3 py-1 rounded-full uppercase" data-i18n="pkg_popular">الأكثر طلباً</span>
-            <h3 class="font-extrabold text-xl" data-i18n="pkg2_name">الباقة العالمية (Global Pro)</h3>
-            <div class="mt-4 mb-6">
-              <span class="text-4xl font-black text-cyanbrand-400">$690</span>
-              <span class="text-slate-400 text-sm" data-i18n="pkg_period">/ حملة</span>
-            </div>
-            <ul class="space-y-3 text-sm text-slate-200 mb-8 flex-1">
-              <li class="flex gap-2"><span class="text-cyanbrand-400 font-bold">✓</span><span data-i18n="pkg2_f1">15 صورة إعلانية + 2 فيديو AI</span></li>
-              <li class="flex gap-2"><span class="text-cyanbrand-400 font-bold">✓</span><span data-i18n="pkg2_f2">ظهور مميز في الصفحة الرئيسية</span></li>
-              <li class="flex gap-2"><span class="text-cyanbrand-400 font-bold">✓</span><span data-i18n="pkg2_f3">نشر بـ 4 لغات عالمية</span></li>
-              <li class="flex gap-2"><span class="text-cyanbrand-400 font-bold">✓</span><span data-i18n="pkg2_f4">مراجعة امتثال طبي (عند الحاجة)</span></li>
-            </ul>
-            <button onclick="selectPackage('Global Pro')" class="w-full py-3.5 rounded-2xl btn-primary text-white font-bold" data-i18n="pkg_btn">اطلب هذه الباقة</button>
-          </div>
-
-          <!-- Enterprise -->
-          <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-card flex flex-col">
-            <h3 class="font-extrabold text-xl text-navy-900" data-i18n="pkg3_name">باقة الشركات (Enterprise)</h3>
-            <div class="mt-4 mb-6">
-              <span class="text-4xl font-black text-navy-950" data-i18n="pkg3_price">مخصص</span>
-            </div>
-            <ul class="space-y-3 text-sm text-slate-600 mb-8 flex-1">
-              <li class="flex gap-2"><span class="text-cyanbrand-500 font-bold">✓</span><span data-i18n="pkg3_f1">إنتاج إعلانات وفيديوهات غير محدودة</span></li>
-              <li class="flex gap-2"><span class="text-cyanbrand-500 font-bold">✓</span><span data-i18n="pkg3_f2">إدارة حملات B2B مخصصة لكل دولة</span></li>
-              <li class="flex gap-2"><span class="text-cyanbrand-500 font-bold">✓</span><span data-i18n="pkg3_f3">أولوية قصوى في تحويل طلبات المشترين</span></li>
-              <li class="flex gap-2"><span class="text-cyanbrand-500 font-bold">✓</span><span data-i18n="pkg3_f4">تقارير أداء شهرية مفصلة</span></li>
-            </ul>
-            <button onclick="selectPackage('Enterprise')" class="w-full py-3.5 rounded-2xl border-2 border-navy-900 text-navy-900 font-bold hover:bg-navy-900 hover:text-white transition" data-i18n="pkg_btn">اطلب هذه الباقة</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 6. REGISTER FACTORY / REQUEST NEW AD VIEW ==================== -->
-    <section id="view-register" class="view-section">
-      <div class="bg-navy-950 text-white py-12 sm:py-16">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="text-cyanbrand-400 font-bold text-xs sm:text-sm uppercase tracking-widest" data-i18n="reg_eyebrow">التعاون التجاري</span>
-          <h1 class="text-3xl sm:text-4xl font-black mt-2 mb-2" data-i18n="reg_title">طلب إعلان جديد / تسجيل مصنع</h1>
-          <p class="text-slate-300 text-sm sm:text-base" data-i18n="reg_subtitle">أرسل بيانات مصنعك ومنتجاتك، وسيتواصل معك فريقنا بعد المراجعة وتصميم عرض الإعلان.</p>
-          <div class="mt-4 inline-flex items-center gap-2 text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 px-3.5 py-2 rounded-xl" data-i18n="live_db_notice">
-            متصل بقاعدة البيانات السحابية — يتم حفظ الطلبات مباشرة لمراجعتها في لوحة الإدارة
-          </div>
-        </div>
-      </div>
-
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <form id="factoryRegisterForm" onsubmit="handleFactorySubmit(event)" class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-card space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label class="block text-sm font-bold text-navy-900 mb-1.5" data-i18n="form_company">اسم المصنع / الشركة *</label>
-              <input required name="company" type="text" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-cyanbrand-500 focus:ring-2 focus:ring-cyanbrand-500/20" />
-            </div>
-            <div>
-              <label class="block text-sm font-bold text-navy-900 mb-1.5" data-i18n="form_country">الدولة *</label>
-              <input required name="country" type="text" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-cyanbrand-500 focus:ring-2 focus:ring-cyanbrand-500/20" />
-            </div>
-            <div>
-              <label class="block text-sm font-bold text-navy-900 mb-1.5" data-i18n="form_sector">القطاع *</label>
-              <select name="sector" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm bg-white focus:outline-none focus:border-cyanbrand-500">
-                <option value="medical" data-i18n="cat_medical">المنتجات الطبية</option>
-                <option value="industrial" data-i18n="cat_industrial">المعدات الصناعية</option>
-                <option value="energy" data-i18n="cat_energy">الطاقة المتجددة</option>
-                <option value="consumer" data-i18n="cat_consumer">التغليف والمستهلك</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-sm font-bold text-navy-900 mb-1.5" data-i18n="form_package">الباقة المطلوبة</label>
-              <select id="selectedPackageInput" name="package" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm bg-white focus:outline-none focus:border-cyanbrand-500">
-                <option value="Starter">Starter ($290)</option>
-                <option value="Global Pro">Global Pro ($690)</option>
-                <option value="Enterprise">Enterprise (Custom)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-sm font-bold text-navy-900 mb-1.5" data-i18n="form_email">البريد الإلكتروني الرسمي *</label>
-              <input required name="email" type="email" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-cyanbrand-500 focus:ring-2 focus:ring-cyanbrand-500/20" />
-            </div>
-            <div>
-              <label class="block text-sm font-bold text-navy-900 mb-1.5" data-i18n="form_media">رابط صور أو فيديو المنتج (اختياري)</label>
-              <input name="mediaLink" type="url" placeholder="https://..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-cyanbrand-500 focus:ring-2 focus:ring-cyanbrand-500/20" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm font-bold text-navy-900 mb-1.5" data-i18n="form_details">تفاصيل المنتجات والمواصفات *</label>
-            <textarea required name="details" rows="4" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-cyanbrand-500 focus:ring-2 focus:ring-cyanbrand-500/20"></textarea>
-          </div>
-
-          <button type="submit" class="w-full sm:w-auto btn-primary text-white font-bold px-8 py-4 rounded-2xl text-base" data-i18n="form_submit_factory">
-            إرسال الطلب للمراجعة
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- ==================== 7. CONTACT US VIEW ==================== -->
-    <section id="view-contact" class="view-section">
-      <div class="bg-navy-950 text-white py-12 sm:py-16">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="text-cyanbrand-400 font-bold text-xs sm:text-sm uppercase tracking-widest" data-i18n="contact_eyebrow">تواصل مباشر</span>
-          <h1 class="text-3xl sm:text-4xl font-black mt-2 mb-2" data-i18n="contact_title">تواصل مع فريق TRINOVA NEXEL AI</h1>
-          <p class="text-slate-300 text-sm sm:text-base" data-i18n="contact_subtitle">نستقبل طلبات المصانع والمشترين والموزعين من جميع أنحاء العالم.</p>
-        </div>
-      </div>
-
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-card space-y-5">
-          <h3 class="font-extrabold text-xl text-navy-900" data-i18n="contact_info_title">قنوات التواصل الرسمية</h3>
-          <div class="space-y-4 text-sm text-slate-600">
-            <div>
-              <span class="block font-bold text-navy-900" data-i18n="contact_email_label">البريد الإلكتروني التجاري</span>
-              <span>contact@trinovanexel.ai</span>
-            </div>
-            <div>
-              <span class="block font-bold text-navy-900" data-i18n="contact_hours_label">أوقات الاستجابة</span>
-              <span data-i18n="contact_hours_val">خلال 24 ساعة لجميع الدول والمناطق الزمنية</span>
-            </div>
-          </div>
-          <button onclick="openInquiryModal()" class="w-full btn-primary text-white font-bold py-3.5 rounded-2xl text-sm" data-i18n="buyer_inquiry_btn">إرسال استفسار مشتري مباشر</button>
-        </div>
-
-        <div class="bg-navy-950 text-white rounded-3xl p-7 border border-cyanbrand-400/20 flex flex-col justify-between">
-          <div>
-            <h3 class="font-extrabold text-xl mb-3" data-i18n="intermediary_card_title">هل أنت مشتري أو مستشفى أو موزع؟</h3>
-            <p class="text-slate-300 text-sm leading-relaxed" data-i18n="intermediary_card_desc">تصل كافة طلبات الاستفسار عن المنتجات والأسعار إلى إدارة TRINOVA NEXEL AI أولاً، لنتأكد من موثوقية العرض ونربطك مباشرة بالمصنع المعتمد.</p>
-          </div>
-          <button onclick="navigate('products')" class="mt-6 bg-cyanbrand-500 hover:bg-cyanbrand-400 text-navy-950 font-bold py-3.5 rounded-2xl text-sm transition" data-i18n="hero_cta_secondary">استكشف المنتجات والإعلانات</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 8. SECURE ADMIN DASHBOARD VIEW ==================== -->
-    <section id="view-admin" class="view-section">
-      <!-- Admin Auth Gate -->
-      <div id="adminLoginGate" class="max-w-md mx-auto px-4 py-16 sm:py-24">
-        <div class="bg-white rounded-3xl p-7 sm:p-9 border border-slate-200 shadow-card">
-          <div class="w-12 h-12 rounded-2xl bg-navy-950 text-cyanbrand-400 flex items-center justify-center mb-5">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-          </div>
-          <h1 class="text-2xl font-black text-navy-900 mb-1" data-i18n="admin_login_title">لوحة تحكم الإدارة</h1>
-          <p class="text-sm text-slate-500 mb-6" data-i18n="admin_login_sub">سجّل الدخول بحساب المدير المصرح لإدارة المصانع والإعلانات والطلبات.</p>
-          <div id="adminAuthError" class="hidden mb-4 bg-red-50 border border-red-200 text-red-700 text-xs font-bold px-3.5 py-2.5 rounded-xl"></div>
-          <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-navy-900 mb-1" data-i18n="form_email">البريد الإلكتروني</label>
-              <input id="adminEmail" type="email" required placeholder="admin@trinovanexel.ai" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-cyanbrand-500" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-navy-900 mb-1" data-i18n="admin_password">كلمة المرور</label>
-              <input id="adminPassword" type="password" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-cyanbrand-500" />
-            </div>
-            <button type="submit" class="w-full btn-primary text-white font-bold py-3.5 rounded-2xl text-sm" data-i18n="admin_signin_btn">تسجيل الدخول</button>
+        <div class="card card-body">
+          <h3>استفسار مشترين / مستشفيات / موزعين</h3>
+          <form onsubmit="submitLead(event, 'استفسار مشتري', 'buyerStatus')">
+            <label>الجهة / المشتري</label>
+            <input required type="text" name="company" />
+            <label>المنتج أو المصنع المطلوب</label>
+            <input required type="text" name="product" />
+            <label>الكمية والرسالة</label>
+            <textarea required rows="3" name="details"></textarea>
+            <button class="btn btn-primary" type="submit">إرسال إلى الوسيط</button>
+            <div class="status-msg" id="buyerStatus"></div>
           </form>
         </div>
       </div>
+    </section>
 
-      <!-- Authenticated Admin Console -->
-      <div id="adminPanelContent" class="hidden">
-        <div class="bg-navy-950 text-white py-10">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <span class="text-cyanbrand-400 font-bold text-xs uppercase tracking-widest">TRINOVA NEXEL AI</span>
-              <h1 class="text-2xl sm:text-3xl font-black mt-1" data-i18n="admin_dash_title">لوحة تحكم المالك</h1>
-            </div>
-            <div class="flex items-center gap-3">
-              <span id="adminUserBadge" class="text-xs font-semibold bg-navy-800 text-cyanbrand-300 px-3 py-1.5 rounded-full border border-cyanbrand-400/20"></span>
-              <button onclick="handleAdminLogout()" class="bg-white/10 hover:bg-red-500/80 text-white text-xs font-bold px-4 py-2 rounded-xl transition" data-i18n="admin_logout">تسجيل الخروج</button>
-            </div>
-          </div>
+    <!-- تواصل معنا -->
+    <section id="contact">
+      <div class="card card-body" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+        <div>
+          <h2 style="color:var(--navy);">تواصل معنا مباشرة</h2>
+          <p style="color:var(--muted);font-size:14px;">رقم الإدارة والوساطة: +967784681260</p>
         </div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-          <!-- KPI Row -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
-              <div class="text-xs font-bold text-slate-500" data-i18n="admin_stat_factories">إجمالي المصانع</div>
-              <div id="statFactoriesCount" class="text-3xl font-black text-navy-900 mt-1">0</div>
-            </div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
-              <div class="text-xs font-bold text-slate-500" data-i18n="admin_stat_products">الإعلانات والمنتجات</div>
-              <div id="statProductsCount" class="text-3xl font-black text-techblue-600 mt-1">0</div>
-            </div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
-              <div class="text-xs font-bold text-slate-500" data-i18n="admin_stat_pending">طلبات المصانع المعلقة</div>
-              <div id="statPendingCount" class="text-3xl font-black text-amber-500 mt-1">0</div>
-            </div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card">
-              <div class="text-xs font-bold text-slate-500" data-i18n="admin_stat_inquiries">استفسارات المشترين</div>
-              <div id="statInquiriesCount" class="text-3xl font-black text-cyanbrand-500 mt-1">0</div>
-            </div>
-          </div>
-
-          <!-- Admin Tabs -->
-          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-            <button onclick="switchAdminTab('requests')" data-atab="requests" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shrink-0" data-i18n="admin_tab_requests">طلبات المصانع</button>
-            <button onclick="switchAdminTab('inquiries')" data-atab="inquiries" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-navy-900 shrink-0" data-i18n="admin_tab_inquiries">استفسارات المشترين</button>
-            <button onclick="switchAdminTab('factories')" data-atab="factories" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-navy-900 shrink-0" data-i18n="admin_tab_factories">إدارة المصانع</button>
-            <button onclick="switchAdminTab('products')" data-atab="products" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-navy-900 shrink-0" data-i18n="admin_tab_products">إدارة الإعلانات والمنتجات</button>
-          </div>
-
-          <!-- Tab: Factory Requests -->
-          <div id="atab-requests" class="admin-tab-panel space-y-4">
-            <div id="adminRequestsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-          </div>
-
-          <!-- Tab: Buyer Inquiries -->
-          <div id="atab-inquiries" class="admin-tab-panel hidden space-y-4">
-            <div id="adminInquiriesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-          </div>
-
-          <!-- Tab: Manage Factories -->
-          <div id="atab-factories" class="admin-tab-panel hidden space-y-6">
-            <form onsubmit="handleAdminAddFactory(event)" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
-              <div>
-                <label class="block text-xs font-bold text-navy-900 mb-1">اسم المصنع *</label>
-                <input required name="name" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-navy-900 mb-1">الدولة *</label>
-                <input required name="country" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-navy-900 mb-1">القطاع</label>
-                <select name="sector" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
-                  <option value="medical">المنتجات الطبية</option>
-                  <option value="industrial">المعدات الصناعية</option>
-                  <option value="energy">الطاقة المتجددة</option>
-                  <option value="consumer">التغليف والمستهلك</option>
-                </select>
-              </div>
-              <button type="submit" class="btn-primary text-white font-bold py-2.5 px-4 rounded-xl text-sm">+ إضافة مصنع</button>
-              <div class="sm:col-span-2 lg:col-span-4">
-                <input required name="desc" type="text" placeholder="وصف مختصر للمصنع ومنتجاته..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
-              </div>
-            </form>
-            <div id="adminFactoriesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-          </div>
-
-          <!-- Tab: Manage Products & Medical Compliance -->
-          <div id="atab-products" class="admin-tab-panel hidden space-y-6">
-            <form onsubmit="handleAdminAddProduct(event)" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
-              <div>
-                <label class="block text-xs font-bold text-navy-900 mb-1">اسم المنتج / الإعلان *</label>
-                <input required name="title" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-navy-900 mb-1">اسم المصنع *</label>
-                <input required name="factoryName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-navy-900 mb-1">القطاع</label>
-                <select name="sector" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
-                  <option value="medical">المنتجات الطبية</option>
-                  <option value="industrial">المعدات الصناعية</option>
-                  <option value="energy">الطاقة المتجددة</option>
-                  <option value="consumer">التغليف والمستهلك</option>
-                </select>
-              </div>
-              <div class="flex items-center gap-2 pb-2">
-                <input id="medApprovedToggle" name="medicalApproved" type="checkbox" class="w-4 h-4 accent-emerald-600" />
-                <label for="medApprovedToggle" class="text-xs font-bold text-navy-900">مراجعة طبية معتمدة</label>
-              </div>
-              <div class="sm:col-span-2 lg:col-span-3">
-                <input name="image" type="url" placeholder="رابط صورة الإعلان (اختياري)" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
-              </div>
-              <button type="submit" class="btn-primary text-white font-bold py-2.5 px-4 rounded-xl text-sm">+ نشر إعلان</button>
-            </form>
-            <div id="adminProductsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-          </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="btn btn-wa" href="https://wa.me/967784681260" target="_blank" rel="noopener noreferrer">واتساب</a>
+          <a class="btn btn-call" href="tel:+967784681260">اتصال</a>
+          <a class="btn btn-yt" href="https://youtube.com/@trinovanexelaiugcadsportfolio?si=g4gvJp8A7NKbx74f" target="_blank" rel="noopener noreferrer">قناة اليوتيوب</a>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- ==================== BUYER INQUIRY MODAL ==================== -->
-  <div id="inquiryModal" class="hidden fixed inset-0 z-[70] bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-7">
-      <div class="flex items-start justify-between gap-4 mb-4">
-        <div>
-          <h3 class="text-xl font-black text-navy-900" data-i18n="modal_title">طلب معلومات / تواصل مع المورد</h3>
-          <p class="text-xs font-bold text-techblue-600 mt-1" data-i18n="modal_intermediary_note">يصل استفسارك مباشرة إلى فريق TRINOVA NEXEL AI أولاً قبل تحويله للمصنع.</p>
-        </div>
-        <button onclick="closeInquiryModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
-        </button>
+  <!-- نافذة صفحة المصنع المستقلة -->
+  <div class="modal-backdrop" id="factoryModal" onclick="closeModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="modalTitle" style="color:var(--navy);margin-bottom:8px;"></h3>
+      <p id="modalDesc" style="color:var(--muted);font-size:14px;margin-bottom:14px;"></p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a id="modalWa" class="btn btn-wa" target="_blank" rel="noopener noreferrer">طلب معلومات عبر الوسيط (واتساب)</a>
+        <a class="btn btn-yt" href="https://youtube.com/@trinovanexelaiugcadsportfolio?si=g4gvJp8A7NKbx74f" target="_blank" rel="noopener noreferrer">مشاهدة إعلانات القناة</a>
+        <button class="btn btn-outline" type="button" onclick="document.getElementById('factoryModal').classList.remove('open')">إغلاق</button>
       </div>
-
-      <form id="buyerInquiryForm" onsubmit="handleBuyerSubmit(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-navy-900 mb-1" data-i18n="modal_subject">المنتج / المصنع المطلوب</label>
-          <input id="inquirySubject" name="subject" type="text" readonly class="w-full rounded-xl bg-slate-100 border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-navy-900" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label class="block text-xs font-bold text-navy-900 mb-1" data-i18n="modal_name">الاسم الكامل / الجهة *</label>
-            <input required name="buyerName" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-cyanbrand-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-navy-900 mb-1" data-i18n="modal_email">البريد الإلكتروني *</label>
-            <input required name="buyerEmail" type="email" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-cyanbrand-500" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-navy-900 mb-1" data-i18n="modal_msg">الكمية أو الاستفسار *</label>
-          <textarea required name="message" rows="3" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-cyanbrand-500"></textarea>
-        </div>
-        <button type="submit" class="w-full btn-primary text-white font-bold py-3.5 rounded-2xl text-sm" data-i18n="modal_send">إرسال الاستفسار الآن</button>
-      </form>
     </div>
   </div>
 
-  <!-- ==================== CONFIRMATION TOAST / DIALOG ==================== -->
-  <div id="confirmDialog" class="hidden fixed inset-0 z-[80] bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-cyanbrand-500/15 text-cyanbrand-500 flex items-center justify-center mb-4">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
-      </div>
-      <h4 id="confirmTitle" class="text-xl font-black text-navy-900 mb-2"></h4>
-      <p id="confirmBody" class="text-sm text-slate-600 mb-4 leading-relaxed"></p>
-      <div id="confirmTicket" class="bg-slate-100 border border-slate-200 rounded-xl py-2.5 px-4 font-mono font-bold text-techblue-600 text-sm mb-6"></div>
-      <button onclick="closeConfirmDialog()" class="w-full btn-primary text-white font-bold py-3 rounded-2xl text-sm" data-i18n="close_btn">إغلاق</button>
-    </div>
-  </div>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-navy-950 text-slate-300 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-      <div class="font-extrabold text-white tracking-wide">TRINOVA NEXEL <span class="text-cyanbrand-400">AI</span></div>
-      <div data-i18n="footer_copy">© 2026 TRINOVA NEXEL AI. جميع الحقوق محفوظة.</div>
-      <button onclick="navigate('admin')" class="text-slate-400 hover:text-cyanbrand-400 font-semibold transition" data-i18n="nav_admin">لوحة الإدارة</button>
-    </div>
+  <footer>
+    TRINOVA NEXEL AI — جميع الحقوق محفوظة | إدارة الطلبات عبر +967784681260
   </footer>
 
-  <!-- ==================== APPLICATION LOGIC, i18n & FIREBASE ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth, signInAnonymously, signInWithCustomToken,
-      signInWithEmailAndPassword, signOut, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore, collection, doc, addDoc, updateDoc, deleteDoc,
-      onSnapshot, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script>
+    const YT_URL = "https://youtube.com/@trinovanexelaiugcadsportfolio?si=g4gvJp8A7NKbx74f";
+    const WA_PHONE = "967784681260";
 
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'trinova-nexel-ai';
-    let firebaseApp = null;
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let isAdminAuthed = false;
+    const adsData = [
+      { id: "ad1", factory: "مصنع / شركة 1", title: "إعلان فيديو بالذكاء الاصطناعي — نماذج مصانع", medical: false },
+      { id: "ad2", factory: "مصنع / شركة 2", title: "حملة تسويقية صناعية — عروض سابقة", medical: false },
+      { id: "ad3", factory: "مورد طبي معتمد", title: "عرض تعريفي لمنتجات ومستلزمات طبية (بعد المراجعة)", medical: true }
+    ];
 
-    try {
-      if (typeof __firebase_config !== 'undefined') {
-        const firebaseConfig = JSON.parse(__firebase_config);
-        firebaseApp = initializeApp(firebaseConfig);
-        db = getFirestore(firebaseApp);
-        auth = getAuth(firebaseApp);
-      }
-    } catch (e) {
-      console.warn('Firebase init fallback:', e);
-    }
+    const factoriesData = [
+      { name: "مصنع النخبة للصناعات العامة", country: "عالمي", desc: "خطوط إنتاج وتغليف وتجهيزات صناعية متنوعة." },
+      { name: "مجموعة الأفق للتجهيزات الطبية", country: "دولي", desc: "مستلزمات ومنتجات طبية خاضعة لمراجعة الامتثال قبل النشر." },
+      { name: "شركة المدار للتوزيع والتوريد", country: "إقليمي", desc: "توريد الجملة للموزعين والشركات." }
+    ];
 
-    // Complete Real Translations for Arabic (ar), English (en), French (fr), Chinese Simplified (zh)
-    const I18N = {
+    const productsData = [
+      { name: "باقة إعلان مصنع AI", factory: "TRINOVA NEXEL AI", tag: "خدمة إعلانية" },
+      { name: "تجهيزات خط إنتاج مخصصة", factory: "مصنع النخبة للصناعات العامة", tag: "منتج صناعي" },
+      { name: "منتج طبي للمراجعة", factory: "مجموعة الأفق للتجهيزات الطبية", tag: "مراجعة طبية" }
+    ];
+
+    const i18n = {
       ar: {
-        nav_home: 'الرئيسية', nav_about: 'عن الشركة', nav_factories: 'المصانع', nav_products: 'المنتجات والإعلانات',
-        nav_services: 'خدمات AI والباقات', nav_contact: 'تواصل معنا', nav_admin: 'لوحة الإدارة', nav_register_cta: 'طلب إعلان جديد',
-        buyer_inquiry_btn: 'استفسار مشتري',
-        hero_badge: 'منصة عالمية للتسويق والإعلانات بالذكاء الاصطناعي',
-        hero_title: 'منصة الإعلانات العالمية بالذكاء الاصطناعي وعرض المصانع B2B',
-        hero_subtitle: 'نربط المصانع والشركات من جميع دول العالم بالمشترين والمستشفيات والموزعين. نصمم إعلاناتك الاحترافية بالذكاء الاصطناعي، ننشرها بعد موافقتك، وندير جميع استفسارات العملاء مباشرة عبر فريقنا لضمان أعلى موثوقية.',
-        hero_cta_primary: 'سجّل مصنعك الآن', hero_cta_secondary: 'استكشف المنتجات والإعلانات',
-        stat_countries: 'دولة وسوق مستهدف', stat_factories: 'مصنع وشركة معتمدة', stat_ads: 'إعلان ومنتج مصمم بـ AI', stat_intermediary: 'مراجعة وإشراف مباشر',
-        workflow_eyebrow: 'آلية العمل الاحترافية', workflow_title: 'كيف تعمل منصة TRINOVA NEXEL AI؟',
-        workflow_subtitle: 'نظام وساطة تسويقية متكامل يضمن جودة الإعلانات وحماية حقوق المصانع والمشترين.',
-        step1_title: 'إرسال بيانات المصنع', step1_desc: 'يسجل المصنع من أي دولة ويرسل معلوماته ومنتجاته وصوره وفيديوهاته الأولية.',
-        step2_title: 'المراجعة وتصميم AI', step2_desc: 'نراجع الطلب (مع تدقيق خاص للمنتجات الطبية) ونصمم إعلانات وفيديوهات احترافية بالذكاء الاصطناعي.',
-        step3_title: 'النشر بعد الموافقة', step3_desc: 'بعد اعتماد المصنع للتصميم النهائي، ننشر المنتجات والإعلانات على المنصة بلغات متعددة.',
-        step4_title: 'تصلنا الطلبات أولاً', step4_desc: 'عندما يهتم مشتري أو مستشفى بمنتج، تصل رسالته إلى إدارة TRINOVA NEXEL AI أولاً لتحويلها للمصنع.',
-        med_banner_badge: 'الالتزام والامتثال للإعلانات الطبية', med_banner_title: 'مراجعة دقيقة للمنتجات الطبية وزراعة العظام قبل النشر',
-        med_banner_desc: 'نلتزم بعدم نشر أي ادعاءات طبية غير مثبتة أو شهادات وهمية. تخضع كافة الإعلانات الطبية لمراجعة يدوية للتأكد من مطابقتها للأنظمة المعمول بها.',
-        med_banner_btn: 'اقرأ سياستنا الكاملة',
-        about_eyebrow: 'عن المنصة', about_title: 'نعيد تعريف التسويق الصناعي العالمي بالذكاء الاصطناعي',
-        about_intro: 'TRINOVA NEXEL AI هي منصة عالمية مفتوحة لجميع المصانع والشركات دون الاقتصار على قطاع معين، تعمل كوسيط تسويقي وتقني ذكي يجمع بين قوة الإعلان بالذكاء الاصطناعي وإدارة التواصل المباشر بين المصانع والمشترين.',
-        about_vision_title: 'رؤيتنا العالمية', about_vision_desc: 'بناء أكبر جسر رقمي متعدد اللغات لتمكين المصانع حول العالم من الوصول إلى أسواق جديدة بإعلانات عالية الجودة وتكلفة ذكية.',
-        about_model_title: 'نموذج الوساطة الآمن', about_model_desc: 'تصل كافة استفسارات المشترين والموزعين والمستشفيات إلى إدارة المنصة أولاً، ثم نقوم بتدقيقها وتحويلها للمصنع المعني لضمان جدية الصفقات.',
-        about_ai_title: 'قوة الإنتاج بـ AI', about_ai_desc: 'نحول صور المنتجات البسيطة ومعلومات المصنع إلى حملات بصرية وفيديوهات إعلانية فاخرة جاهزة للنشر العالمي.',
-        policy_title: 'سياسة الامتثال للإعلانات الطبية والمنتجات الحساسة',
-        policy_desc: 'نظراً لاحتواء المنصة على منتجات طبية وزراعة عظام وأجهزة مستشفيات، تلتزم TRINOVA NEXEL AI بمراجعة يدوية إلزامية لجميع الإعلانات الطبية قبل نشرها. يُمنع نشر أي ادعاءات طبية غير مثبتة أو شهادات عملاء وهمية.',
-        factories_eyebrow: 'دليل المصانع العالمية', factories_title: 'المصانع والشركات المعتمدة',
-        back_to_factories: 'العودة إلى دليل المصانع', verified_badge: 'مصنع موثق', view_factory_btn: 'عرض ملف المصنع',
-        inquire_via_platform: 'استفسر عبر TRINOVA NEXEL AI',
-        products_eyebrow: 'معرض الإعلانات والمنتجات', products_title: 'منتجات وإعلانات مصممة بالذكاء الاصطناعي',
-        products_subtitle: 'تصفح الإعلانات المعتمدة حسب القطاع. تخضع كافة المنتجات الطبية لمراجعة امتثال قبل النشر.',
-        cat_all: 'الكل', cat_medical: 'المنتجات الطبية', cat_industrial: 'المعدات الصناعية', cat_energy: 'الطاقة المتجددة', cat_consumer: 'التغليف والمستهلك',
-        med_reviewed_badge: 'تمت مراجعته ومطابق للسياسة', med_disclaimer: 'إعلان تعريفي B2B — لا يتضمن ادعاءات طبية غير مثبتة.',
-        request_info_btn: 'طلب معلومات / تواصل',
-        services_eyebrow: 'الخدمات والباقات', services_title: 'خدمات تصميم الإعلانات بالذكاء الاصطناعي',
-        services_subtitle: 'باقات مرنة مصممة للمصانع والشركات العالمية للوصول إلى المشترين بجاذبية بصرية استثنائية.',
-        srv1_title: 'تصميم صور إعلانية بـ AI', srv1_desc: 'إخراج بصري سينمائي لمنتجات المصنع بجودة استوديوهات عالمية مع نصوص إعلانية مقنعة.',
-        srv2_title: 'إنتاج فيديوهات تجارية', srv2_desc: 'فيديوهات ترويجية قصيرة ومتوسطة جاهزة لمنصات الأعمال B2B ووسائل التواصل العالمية.',
-        srv3_title: 'نشر وترجمة متعددة اللغات', srv3_desc: 'ترجمة احترافية لبيانات منتجاتك وعرضها للعملاء والموزعين في أسواق آسيا وأوروبا والشرق الأوسط.',
-        pkg1_name: 'باقة البداية (Starter)', pkg2_name: 'الباقة العالمية (Global Pro)', pkg3_name: 'باقة الشركات (Enterprise)',
-        pkg_period: '/ حملة', pkg_popular: 'الأكثر طلباً', pkg3_price: 'مخصص', pkg_btn: 'اطلب هذه الباقة',
-        pkg1_f1: 'تصميم 5 إعلانات صور بـ AI', pkg1_f2: 'صفحة عرض مصنع على المنصة', pkg1_f3: 'نشر باللغة العربية والإنجليزية', pkg1_f4: 'تحويل استفسارات المشترين إليك',
-        pkg2_f1: '15 صورة إعلانية + 2 فيديو AI', pkg2_f2: 'ظهور مميز في الصفحة الرئيسية', pkg2_f3: 'نشر بـ 4 لغات عالمية', pkg2_f4: 'مراجعة امتثال طبي (عند الحاجة)',
-        pkg3_f1: 'إنتاج إعلانات وفيديوهات غير محدودة', pkg3_f2: 'إدارة حملات B2B مخصصة لكل دولة', pkg3_f3: 'أولوية قصوى في تحويل طلبات المشترين', pkg3_f4: 'تقارير أداء شهرية مفصلة',
-        reg_eyebrow: 'التعاون التجاري', reg_title: 'طلب إعلان جديد / تسجيل مصنع',
-        reg_subtitle: 'أرسل بيانات مصنعك ومنتجاتك، وسيتواصل معك فريقنا بعد المراجعة وتصميم عرض الإعلان.',
-        live_db_notice: 'متصل بقاعدة البيانات السحابية — يتم حفظ الطلبات مباشرة لمراجعتها في لوحة الإدارة',
-        form_company: 'اسم المصنع / الشركة *', form_country: 'الدولة *', form_sector: 'القطاع *', form_package: 'الباقة المطلوبة',
-        form_email: 'البريد الإلكتروني الرسمي *', form_media: 'رابط صور أو فيديو المنتج (اختياري)',
-        form_details: 'تفاصيل المنتجات والمواصفات *', form_submit_factory: 'إرسال الطلب للمراجعة',
-        contact_eyebrow: 'تواصل مباشر', contact_title: 'تواصل مع فريق TRINOVA NEXEL AI',
-        contact_subtitle: 'نستقبل طلبات المصانع والمشترين والموزعين من جميع أنحاء العالم.',
-        contact_info_title: 'قنوات التواصل الرسمية', contact_email_label: 'البريد الإلكتروني التجاري',
-        contact_hours_label: 'أوقات الاستجابة', contact_hours_val: 'خلال 24 ساعة لجميع الدول والمناطق الزمنية',
-        intermediary_card_title: 'هل أنت مشتري أو مستشفى أو موزع؟',
-        intermediary_card_desc: 'تصل كافة طلبات الاستفسار عن المنتجات والأسعار إلى إدارة TRINOVA NEXEL AI أولاً، لنتأكد من موثوقية العرض ونربطك مباشرة بالمصنع المعتمد.',
-        modal_title: 'طلب معلومات / تواصل مع المورد',
-        modal_intermediary_note: 'يصل استفسارك مباشرة إلى فريق TRINOVA NEXEL AI أولاً قبل تحويله للمصنع.',
-        modal_subject: 'المنتج / المصنع المطلوب', modal_name: 'الاسم الكامل / الجهة *', modal_email: 'البريد الإلكتروني *',
-        modal_msg: 'الكمية أو الاستفسار *', modal_send: 'إرسال الاستفسار الآن',
-        confirm_factory_title: 'تم استلام طلب المصنع بنجاح', confirm_factory_body: 'تم حفظ طلبك في قاعدة البيانات بحالة (قيد المراجعة) ليظهر مباشرة في لوحة الإدارة.',
-        confirm_buyer_title: 'تم استلام استفسارك بنجاح', confirm_buyer_body: 'وصلت رسالتك إلى فريق TRINOVA NEXEL AI أولاً، وسنقوم بالتواصل مع المصنع وتحويل ردنا إليك.',
-        admin_login_title: 'لوحة تحكم الإدارة', admin_login_sub: 'سجّل الدخول بحساب المدير المصرح لإدارة المصانع والإعلانات والطلبات.',
-        admin_password: 'كلمة المرور', admin_signin_btn: 'تسجيل الدخول', admin_dash_title: 'لوحة تحكم المالك',
-        admin_logout: 'تسجيل الخروج', admin_stat_factories: 'إجمالي المصانع', admin_stat_products: 'الإعلانات والمنتجات',
-        admin_stat_pending: 'طلبات المصانع المعلقة', admin_stat_inquiries: 'استفسارات المشترين',
-        admin_tab_requests: 'طلبات المصانع', admin_tab_inquiries: 'استفسارات المشترين',
-        admin_tab_factories: 'إدارة المصانع', admin_tab_products: 'إدارة الإعلانات والمنتجات',
-        close_btn: 'إغلاق', footer_copy: '© 2026 TRINOVA NEXEL AI. جميع الحقوق محفوظة.'
+        dir: "rtl",
+        brandTag: "منصة إعلانات المصانع والشركات العالمية",
+        navAbout: "عن الشركة", navFactories: "المصانع", navAds: "إعلانات المصانع",
+        navProducts: "المنتجات", navServices: "خدمات AI", navForms: "الطلبات", navContact: "تواصل معنا",
+        heroTitle: "إعلانات ذكاء اصطناعي تربط المصانع العالمية بالمشترين",
+        heroDesc: "منصة TRINOVA NEXEL AI لإنتاج الفيديوهات والصور الإعلانية ونشر منتجات المصانع والشركات حول العالم. تصل جميع استفسارات المشترين إليك أولاً لتنسيقها وتحويلها للمصنع باحتراف.",
+        ytBanner: "اضغط على اليوتيوب لمشاهدة القناة الإعلانات لمصانع اللي قبل",
+        waBtn: "واتساب مباشر", callBtn: "اتصال مباشر",
+        aboutTitle: "تعريف بالشركة وآلية الوساطة",
+        aboutDesc: "نستقبل طلبات المصانع، نراجع البيانات والمنتجات، نصمم إعلانات AI بعد الموافقة، ونستقبل طلبات المشترين والمستشفيات والموزعين أولاً قبل تحويلها للمصنع.",
+        adsTitle: "إعلانات المصانع (معرض يوتيوب المباشر)",
+        adsDesc: "الضغط على منطقة الإعلان يفتح قناة يوتيوب مباشرة؛ وأزرار التواصل مستقلة تماماً.",
+        medicalNote: "تنبيه مراجعة الإعلانات الطبية: تخضع إعلانات المنتجات الطبية وزراعة العظام لمراجعة امتثال قبل النشر، ولا تُنشر ادعاءات علاجية غير مثبتة أو شهادات وهمية.",
+        factoriesTitle: "جميع المصانع والشركات", factoriesDesc: "افتح صفحة مستقلة لأي مصنع للاطلاع على منتجاته وإرسال طلب عبر الوسيط.",
+        productsTitle: "المنتجات المعتمدة", productsDesc: "اطلب عرض سعر أو معلومات لأي منتج لتصل إلى إدارة TRINOVA NEXEL AI أولاً.",
+        servicesTitle: "خدمات تصميم الإعلانات بالذكاء الاصطناعي والباقات",
+        formsTitle: "طلبات التعاون والإعلانات واستفسارات المشترين",
+        formsDesc: "ملاحظة: هذه النسخة تحفظ الطلب محلياً على جهازك مؤقتاً لحين ربط قاعدة بيانات Supabase في الخطوة القادمة."
       },
       en: {
-        nav_home: 'Home', nav_about: 'About Us', nav_factories: 'Factories', nav_products: 'Products & Ads',
-        nav_services: 'AI Services & Pricing', nav_contact: 'Contact', nav_admin: 'Admin', nav_register_cta: 'Request Ad',
-        buyer_inquiry_btn: 'Buyer Inquiry',
-        hero_badge: 'Global AI Marketing & B2B Advertising Platform',
-        hero_title: 'Global AI Advertising & B2B Factory Showcase',
-        hero_subtitle: 'Connecting factories and manufacturers worldwide with buyers, hospitals, and distributors. We design high-impact AI ads, publish after your approval, and route all buyer inquiries directly to our team first.',
-        hero_cta_primary: 'Register Factory', hero_cta_secondary: 'Explore Products',
-        stat_countries: 'Target Countries & Markets', stat_factories: 'Verified Factories', stat_ads: 'AI-Crafted Ads & Products', stat_intermediary: 'Direct Admin Oversight',
-        workflow_eyebrow: 'How It Works', workflow_title: 'The 4-Step TRINOVA NEXEL AI Workflow',
-        workflow_subtitle: 'A secure intermediary ecosystem ensuring ad quality and trusted global trade.',
-        step1_title: 'Factory Submits', step1_desc: 'Any factory worldwide registers and sends product info, photos, and videos.',
-        step2_title: 'Review & AI Design', step2_desc: 'We review the request (with medical compliance checks) and craft luxury AI ads.',
-        step3_title: 'Published After Approval', step3_desc: 'Once approved by the factory, ads go live globally in multiple languages.',
-        step4_title: 'Inquiries Reach Us First', step4_desc: 'Every buyer, hospital, or distributor inquiry goes to TRINOVA NEXEL AI first.',
-        med_banner_badge: 'Medical Ads Compliance', med_banner_title: 'Strict Review for Medical & Orthopedic Products',
-        med_banner_desc: 'No unverified medical claims or fake testimonials are allowed. Every medical ad undergoes mandatory manual review before publishing.',
-        med_banner_btn: 'Read Compliance Policy',
-        about_eyebrow: 'About Platform', about_title: 'Redefining Global B2B Marketing with AI',
-        about_intro: 'TRINOVA NEXEL AI is a global platform open to manufacturers across every sector, combining AI advertising production with trusted intermediary inquiry management.',
-        about_vision_title: 'Global Vision', about_vision_desc: 'Building the largest multilingual digital bridge helping factories expand into new international markets.',
-        about_model_title: 'Intermediary Model', about_model_desc: 'All buyer and hospital inquiries arrive at our admin team first before being forwarded to verified factories.',
-        about_ai_title: 'AI Creative Engine', about_ai_desc: 'Transforming raw factory images into studio-grade commercial visuals and videos.',
-        policy_title: 'Medical & Sensitive Products Compliance Policy',
-        policy_desc: 'Because our platform serves medical and orthopedic implant manufacturers, all medical ads require manual review prior to publishing. Unverified claims and fake reviews are strictly prohibited.',
-        factories_eyebrow: 'Global Directory', factories_title: 'Verified Factories & Suppliers',
-        back_to_factories: 'Back to Factories', verified_badge: 'Verified Factory', view_factory_btn: 'View Profile',
-        inquire_via_platform: 'Inquire via TRINOVA NEXEL AI',
-        products_eyebrow: 'AI Ads Showcase', products_title: 'Products & AI-Produced Campaigns',
-        products_subtitle: 'Filter verified global ads by sector. Medical products include mandatory compliance review badges.',
-        cat_all: 'All', cat_medical: 'Medical', cat_industrial: 'Industrial', cat_energy: 'Energy', cat_consumer: 'Packaging & Consumer',
-        med_reviewed_badge: 'Reviewed & Compliant', med_disclaimer: 'B2B informational ad — no unverified medical claims.',
-        request_info_btn: 'Request Info / Contact',
-        services_eyebrow: 'Services & Packages', services_title: 'AI Advertising Production Services',
-        services_subtitle: 'Scalable packages designed for factories and global B2B brands.',
-        srv1_title: 'AI Product Imagery', srv1_desc: 'Studio-quality visual renders and high-converting B2B ad graphics.',
-        srv2_title: 'Commercial AI Video', srv2_desc: 'Short promotional videos engineered for global buyers and social channels.',
-        srv3_title: 'Multilingual Publishing', srv3_desc: 'Real localization reaching buyers across Asia, Europe, and the Middle East.',
-        pkg1_name: 'Starter Package', pkg2_name: 'Global Pro', pkg3_name: 'Enterprise',
-        pkg_period: '/ campaign', pkg_popular: 'Most Popular', pkg3_price: 'Custom', pkg_btn: 'Request This Package',
-        pkg1_f1: '5 AI-designed ad visuals', pkg1_f2: 'Dedicated factory profile page', pkg1_f3: 'Arabic & English publishing', pkg1_f4: 'Forwarded buyer inquiries',
-        pkg2_f1: '15 AI visuals + 2 commercial videos', pkg2_f2: 'Featured homepage placement', pkg2_f3: '4 global languages included', pkg2_f4: 'Medical compliance review',
-        pkg3_f1: 'Unlimited ad creative production', pkg3_f2: 'Targeted country B2B campaigns', pkg3_f3: 'Priority inquiry forwarding', pkg3_f4: 'Monthly performance reporting',
-        reg_eyebrow: 'Cooperation', reg_title: 'Request New Ad / Register Factory',
-        reg_subtitle: 'Submit your company profile and products. Our team will review and prepare your AI campaign proposal.',
-        live_db_notice: 'Connected to Cloud Database — submissions go straight to the Admin Dashboard for review',
-        form_company: 'Factory / Company Name *', form_country: 'Country *', form_sector: 'Sector *', form_package: 'Selected Package',
-        form_email: 'Official Email *', form_media: 'Product Photos / Video Link (Optional)',
-        form_details: 'Product Details & Specs *', form_submit_factory: 'Submit for Review',
-        contact_eyebrow: 'Direct Contact', contact_title: 'Contact TRINOVA NEXEL AI',
-        contact_subtitle: 'We welcome inquiries from factories, hospitals, distributors, and buyers worldwide.',
-        contact_info_title: 'Official Channels', contact_email_label: 'Business Email',
-        contact_hours_label: 'Response Time', contact_hours_val: 'Within 24 hours across all global time zones',
-        intermediary_card_title: 'Are you a Buyer, Hospital, or Distributor?',
-        intermediary_card_desc: 'All product inquiries go directly to the TRINOVA NEXEL AI team first so we can verify details and connect you with the factory.',
-        modal_title: 'Request Product Info',
-        modal_intermediary_note: 'Your inquiry goes directly to TRINOVA NEXEL AI team first.',
-        modal_subject: 'Selected Product / Factory', modal_name: 'Full Name / Organization *', modal_email: 'Email Address *',
-        modal_msg: 'Quantity or Inquiry *', modal_send: 'Send Inquiry Now',
-        confirm_factory_title: 'Factory Request Received', confirm_factory_body: 'Saved to the cloud database with Pending Review status.',
-        confirm_buyer_title: 'Inquiry Received Successfully', confirm_buyer_body: 'Your inquiry reached TRINOVA NEXEL AI first. We will coordinate with the factory and reply to you.',
-        admin_login_title: 'Admin Dashboard Login', admin_login_sub: 'Sign in with your authorized admin account to manage factories, ads, and leads.',
-        admin_password: 'Password', admin_signin_btn: 'Sign In', admin_dash_title: 'Owner Control Panel',
-        admin_logout: 'Sign Out', admin_stat_factories: 'Total Factories', admin_stat_products: 'Published Ads',
-        admin_stat_pending: 'Pending Requests', admin_stat_inquiries: 'Buyer Inquiries',
-        admin_tab_requests: 'Factory Requests', admin_tab_inquiries: 'Buyer Inquiries',
-        admin_tab_factories: 'Manage Factories', admin_tab_products: 'Manage Products & Ads',
-        close_btn: 'Close', footer_copy: '© 2026 TRINOVA NEXEL AI. All rights reserved.'
+        dir: "ltr",
+        brandTag: "Global AI Ads & Industrial Marketplace",
+        navAbout: "About", navFactories: "Factories", navAds: "Ad Showcase",
+        navProducts: "Products", navServices: "AI Services", navForms: "Requests", navContact: "Contact",
+        heroTitle: "AI Advertising Connecting Global Factories with Buyers",
+        heroDesc: "TRINOVA NEXEL AI produces AI ad videos and visuals for factories worldwide. Buyer and hospital inquiries reach you first before brokered handoff.",
+        ytBanner: "Click YouTube to watch previous factories ad portfolio channel",
+        waBtn: "WhatsApp", callBtn: "Call",
+        aboutTitle: "Company & Brokerage Workflow",
+        aboutDesc: "Review factory submissions, produce approved AI ads, and route buyer/distributor inquiries through your desk first.",
+        adsTitle: "Factory Ads (Direct YouTube Showcase)",
+        adsDesc: "Clicking the ad area opens YouTube directly; WhatsApp and call buttons remain independent.",
+        medicalNote: "Medical Ad Review: Medical and orthopedic listings require compliance review before publishing; unverified claims and fake testimonials are prohibited.",
+        factoriesTitle: "All Factories & Companies", factoriesDesc: "Open a dedicated factory view to request information via broker.",
+        productsTitle: "Listed Products", productsDesc: "Request specs or quotes routed to TRINOVA NEXEL AI first.",
+        servicesTitle: "AI Advertising Services & Packages",
+        formsTitle: "Advertising, Partnership & Buyer Inquiries",
+        formsDesc: "Note: Local browser storage is temporary until Supabase database wiring in the next step."
       },
       fr: {
-        nav_home: 'Accueil', nav_about: 'À propos', nav_factories: 'Usines', nav_products: 'Produits & Pubs',
-        nav_services: 'Services IA & Tarifs', nav_contact: 'Contact', nav_admin: 'Admin', nav_register_cta: 'Nouvelle Pub',
-        buyer_inquiry_btn: 'Demande Acheteur',
-        hero_badge: 'Plateforme Mondiale de Publicité IA & B2B',
-        hero_title: 'Publicité IA Mondiale & Vitrine Industrielle B2B',
-        hero_subtitle: 'Nous connectons les usines du monde entier aux acheteurs, hôpitaux et distributeurs. Nos publicités IA sont publiées après validation et chaque demande arrive d’abord à notre équipe.',
-        hero_cta_primary: 'Inscrire une Usine', hero_cta_secondary: 'Explorer les Produits',
-        stat_countries: 'Pays & Marchés', stat_factories: 'Usines Vérifiées', stat_ads: 'Publicités IA Créées', stat_intermediary: 'Supervision Directe',
-        workflow_eyebrow: 'Fonctionnement', workflow_title: 'Comment fonctionne TRINOVA NEXEL AI ?',
-        workflow_subtitle: 'Un écosystème d’intermédiation sécurisé garantissant la qualité des publicités.',
-        step1_title: 'Soumission Usine', step1_desc: 'L’usine envoie ses informations, produits, photos et vidéos.',
-        step2_title: 'Revue & Design IA', step2_desc: 'Nous vérifions les données et créons des publicités IA de luxe.',
-        step3_title: 'Publication Validée', step3_desc: 'Après accord de l’usine, l’annonce est publiée en plusieurs langues.',
-        step4_title: 'Demandes Directes', step4_desc: 'Toutes les demandes acheteurs arrivent d’abord à TRINOVA NEXEL AI.',
-        med_banner_badge: 'Conformité Médicale', med_banner_title: 'Revue Stricte des Produits Médicaux et Orthopédiques',
-        med_banner_desc: 'Aucune allégation médicale non prouvée n’est autorisée. Chaque annonce médicale est vérifiée manuellement.',
-        med_banner_btn: 'Lire la Politique',
-        about_eyebrow: 'À propos', about_title: 'Le marketing B2B mondial propulsé par l’IA',
-        about_intro: 'TRINOVA NEXEL AI est une plateforme ouverte à tous les secteurs industriels combinant publicité IA et intermédiation commerciale.',
-        about_vision_title: 'Vision Mondiale', about_vision_desc: 'Créer le plus grand pont numérique multilingue pour les usines.',
-        about_model_title: 'Modèle Intermédiaire', about_model_desc: 'Chaque demande client passe d’abord par notre équipe pour garantir le sérieux des échanges.',
-        about_ai_title: 'Studio IA', about_ai_desc: 'Nous transformons des photos brutes en visuels publicitaires haut de gamme.',
-        policy_title: 'Politique de Conformité des Publicités Médicales',
-        policy_desc: 'Toutes les publicités médicales et implants orthopédiques font l’objet d’une revue manuelle obligatoire avant publication.',
-        factories_eyebrow: 'Annuaire Mondial', factories_title: 'Usines & Fournisseurs Vérifiés',
-        back_to_factories: 'Retour aux Usines', verified_badge: 'Usine Vérifiée', view_factory_btn: 'Voir le Profil',
-        inquire_via_platform: 'Demander via TRINOVA NEXEL AI',
-        products_eyebrow: 'Vitrine IA', products_title: 'Produits & Campagnes Publicitaires IA',
-        products_subtitle: 'Filtrez les annonces vérifiées par secteur.',
-        cat_all: 'Tous', cat_medical: 'Médical', cat_industrial: 'Industriel', cat_energy: 'Énergie', cat_consumer: 'Emballage',
-        med_reviewed_badge: 'Vérifié & Conforme', med_disclaimer: 'Annonce B2B informative — sans allégation non prouvée.',
-        request_info_btn: 'Demander Infos',
-        services_eyebrow: 'Services & Forfaits', services_title: 'Production Publicitaire par IA',
-        services_subtitle: 'Des forfaits flexibles pour les industriels.',
-        srv1_title: 'Images IA Premium', srv1_desc: 'Visuels publicitaires studio pour vos produits.',
-        srv2_title: 'Vidéos Commerciales IA', srv2_desc: 'Vidéos promotionnelles B2B prêtes à publier.',
-        srv3_title: 'Publication Multilingue', srv3_desc: 'Traduction réelle vers plusieurs marchés mondiaux.',
-        pkg1_name: 'Starter', pkg2_name: 'Global Pro', pkg3_name: 'Enterprise',
-        pkg_period: '/ campagne', pkg_popular: 'Populaire', pkg3_price: 'Sur devis', pkg_btn: 'Choisir ce Forfait',
-        pkg1_f1: '5 visuels IA', pkg1_f2: 'Page usine dédiée', pkg1_f3: 'Arabe & Anglais', pkg1_f4: 'Transfert des demandes',
-        pkg2_f1: '15 visuels + 2 vidéos IA', pkg2_f2: 'Mise en avant accueil', pkg2_f3: '4 langues incluses', pkg2_f4: 'Revue conformité médicale',
-        pkg3_f1: 'Production illimitée', pkg3_f2: 'Campagnes par pays', pkg3_f3: 'Priorité absolue', pkg3_f4: 'Rapports mensuels',
-        reg_eyebrow: 'Coopération', reg_title: 'Demande de Pub / Inscription Usine',
-        reg_subtitle: 'Envoyez les détails de votre usine et de vos produits.',
-        live_db_notice: 'Connecté à la base de données cloud — envoyé au tableau de bord Admin',
-        form_company: 'Nom de l’Usine *', form_country: 'Pays *', form_sector: 'Secteur *', form_package: 'Forfait',
-        form_email: 'E-mail Professionnel *', form_media: 'Lien Photos / Vidéo (Optionnel)',
-        form_details: 'Détails des Produits *', form_submit_factory: 'Envoyer la Demande',
-        contact_eyebrow: 'Contact Direct', contact_title: 'Contacter TRINOVA NEXEL AI',
-        contact_subtitle: 'Nous accompagnons les usines et acheteurs du monde entier.',
-        contact_info_title: 'Canaux Officiels', contact_email_label: 'E-mail Commercial',
-        contact_hours_label: 'Délai de Réponse', contact_hours_val: 'Sous 24 heures',
-        intermediary_card_title: 'Acheteur, Hôpital ou Distributeur ?',
-        intermediary_card_desc: 'Toutes les demandes arrivent d’abord à TRINOVA NEXEL AI avant transmission à l’usine.',
-        modal_title: 'Demande d’Informations',
-        modal_intermediary_note: 'Votre demande est envoyée d’abord à l’équipe TRINOVA NEXEL AI.',
-        modal_subject: 'Produit / Usine', modal_name: 'Nom / Organisation *', modal_email: 'E-mail *',
-        modal_msg: 'Quantité ou Message *', modal_send: 'Envoyer',
-        confirm_factory_title: 'Demande Reçue', confirm_factory_body: 'Enregistré dans la base de données (en attente).',
-        confirm_buyer_title: 'Demande Envoyée', confirm_buyer_body: 'Votre message a bien été transmis à TRINOVA NEXEL AI.',
-        admin_login_title: 'Connexion Admin', admin_login_sub: 'Connectez-vous pour gérer la plateforme.',
-        admin_password: 'Mot de passe', admin_signin_btn: 'Connexion', admin_dash_title: 'Tableau de bord Admin',
-        admin_logout: 'Déconnexion', admin_stat_factories: 'Usines', admin_stat_products: 'Annonces',
-        admin_stat_pending: 'En attente', admin_stat_inquiries: 'Demandes',
-        admin_tab_requests: 'Demandes Usines', admin_tab_inquiries: 'Demandes Acheteurs',
-        admin_tab_factories: 'Usines', admin_tab_products: 'Produits',
-        close_btn: 'Fermer', footer_copy: '© 2026 TRINOVA NEXEL AI. Tous droits réservés.'
+        dir: "ltr",
+        brandTag: "Plateforme mondiale de publicités IA pour usines",
+        navAbout: "À propos", navFactories: "Usines", navAds: "Publicités",
+        navProducts: "Produits", navServices: "Services IA", navForms: "Demandes", navContact: "Contact",
+        heroTitle: "Publicités IA reliant les usines mondiales aux acheteurs",
+        heroDesc: "TRINOVA NEXEL AI crée des vidéos et visuels IA pour les usines. Les demandes des acheteurs arrivent d'abord chez vous.",
+        ytBanner: "Ouvrir YouTube pour voir la chaîne des publicités d'usines",
+        waBtn: "WhatsApp", callBtn: "Appel",
+        aboutTitle: "Présentation & Circuit de courtage",
+        aboutDesc: "Validation des usines, création IA après accord et transmission centralisée des demandes.",
+        adsTitle: "Publicités d'usines (YouTube direct)",
+        adsDesc: "La zone vidéo ouvre YouTube ; les boutons WhatsApp et appel restent séparés.",
+        medicalNote: "Contrôle médical : les produits médicaux et orthopédiques nécessitent une vérification avant publication.",
+        factoriesTitle: "Toutes les usines", factoriesDesc: "Ouvrez la fiche d'une usine pour demander des informations.",
+        productsTitle: "Produits référencés", productsDesc: "Demandes transmises en priorité à TRINOVA NEXEL AI.",
+        servicesTitle: "Services IA & Offres",
+        formsTitle: "Publicité, Partenariat & Acheteurs",
+        formsDesc: "Stockage local temporaire avant connexion à Supabase."
+      },
+      es: {
+        dir: "ltr",
+        brandTag: "Plataforma global de anuncios IA para fábricas",
+        navAbout: "Nosotros", navFactories: "Fábricas", navAds: "Anuncios",
+        navProducts: "Productos", navServices: "Servicios IA", navForms: "Solicitudes", navContact: "Contacto",
+        heroTitle: "Anuncios con IA que conectan fábricas globales con compradores",
+        heroDesc: "TRINOVA NEXEL AI produce videos y anuncios IA para fábricas. Todas las consultas pasan primero por ti.",
+        ytBanner: "Ir a YouTube para ver el canal de anuncios de fábricas",
+        waBtn: "WhatsApp", callBtn: "Llamar",
+        aboutTitle: "Empresa y flujo de intermediación",
+        aboutDesc: "Revisión de fábricas, anuncios IA aprobados y gestión centralizada de compradores.",
+        adsTitle: "Anuncios de fábricas (YouTube directo)",
+        adsDesc: "El área del anuncio abre YouTube; WhatsApp y llamada son independientes.",
+        medicalNote: "Revisión médica: productos médicos y ortopédicos requieren validación previa sin afirmaciones falsas.",
+        factoriesTitle: "Todas las fábricas", factoriesDesc: "Abre la ficha de cada fábrica para consultar.",
+        productsTitle: "Productos", productsDesc: "Solicitudes enviadas primero a TRINOVA NEXEL AI.",
+        servicesTitle: "Servicios IA y paquetes",
+        formsTitle: "Anuncios, alianzas y compradores",
+        formsDesc: "Guardado local temporal hasta conectar Supabase."
+      },
+      de: {
+        dir: "ltr",
+        brandTag: "Globale KI-Werbeplattform für Fabriken",
+        navAbout: "Über uns", navFactories: "Fabriken", navAds: "Anzeigen",
+        navProducts: "Produkte", navServices: "KI-Dienste", navForms: "Anfragen", navContact: "Kontakt",
+        heroTitle: "KI-Werbung für Fabriken und weltweite Einkäufer",
+        heroDesc: "TRINOVA NEXEL AI erstellt KI-Videos und Kampagnen. Anfragen gehen zuerst bei Ihnen ein.",
+        ytBanner: "YouTube-Kanal mit früheren Fabrik-Werbespots öffnen",
+        waBtn: "WhatsApp", callBtn: "Anrufen",
+        aboutTitle: "Unternehmen & Vermittlung",
+        aboutDesc: "Prüfung von Fabriken, KI-Ads nach Freigabe und zentrale Weiterleitung von Anfragen.",
+        adsTitle: "Fabrik-Anzeigen (Direkt auf YouTube)",
+        adsDesc: "Klick auf die Anzeige öffnet YouTube; WhatsApp und Anruf bleiben getrennt.",
+        medicalNote: "Medizinische Prüfung: Medizin- und Orthopädieprodukte erfordern vorab eine Compliance-Prüfung.",
+        factoriesTitle: "Alle Fabriken", factoriesDesc: "Einzelansicht öffnen und Anfrage senden.",
+        productsTitle: "Produkte", productsDesc: "Anfragen gehen zuerst an TRINOVA NEXEL AI.",
+        servicesTitle: "KI-Dienste & Pakete",
+        formsTitle: "Werbung, Partnerschaft & Einkäufer",
+        formsDesc: "Lokaler Test-Speicher bis zur Supabase-Anbindung."
+      },
+      ru: {
+        dir: "ltr",
+        brandTag: "Глобальная платформа ИИ-рекламы для заводов",
+        navAbout: "О компании", navFactories: "Заводы", navAds: "Реклама",
+        navProducts: "Товары", navServices: "ИИ-услуги", navForms: "Заявки", navContact: "Контакты",
+        heroTitle: "ИИ-реклама, соединяющая заводы мира с покупателями",
+        heroDesc: "TRINOVA NEXEL AI создает видео и рекламу для заводов. Все запросы сначала поступают вам.",
+        ytBanner: "Открыть YouTube-канал с примерами рекламы заводов",
+        waBtn: "WhatsApp", callBtn: "Позвонить",
+        aboutTitle: "О платформе и посредничестве",
+        aboutDesc: "Проверка заявок заводов, ИИ-креативы после согласования и маршрутизация запросов.",
+        adsTitle: "Реклама заводов (YouTube)",
+        adsDesc: "Блок рекламы открывает YouTube; кнопки WhatsApp и звонка независимы.",
+        medicalNote: "Медицинская проверка: медтовары и ортопедия проходят проверку перед публикацией.",
+        factoriesTitle: "Все заводы", factoriesDesc: "Откройте карточку завода для запроса.",
+        productsTitle: "Каталог товаров", productsDesc: "Запросы сначала идут в TRINOVA NEXEL AI.",
+        servicesTitle: "Услуги ИИ и пакеты",
+        formsTitle: "Реклама, партнерство и запросы",
+        formsDesc: "Временное локальное сохранение до подключения Supabase."
       },
       zh: {
-        nav_home: '首页', nav_about: '关于我们', nav_factories: '工厂名录', nav_products: '产品与广告',
-        nav_services: 'AI服务与套餐', nav_contact: '联系我们', nav_admin: '管理后台', nav_register_cta: '申请广告',
-        buyer_inquiry_btn: '采购询盘',
-        hero_badge: '全球AI数字营销与B2B工厂广告平台',
-        hero_title: '全球AI广告设计与B2B工厂展示平台',
-        hero_subtitle: '连接全球工厂与采购商、医院和经销商。我们用AI打造高端商业广告，经工厂确认后发布，所有询盘优先由平台团队统一对接。',
-        hero_cta_primary: '立即入驻工厂', hero_cta_secondary: '浏览产品与广告',
-        stat_countries: '覆盖国家与市场', stat_factories: '认证合作工厂', stat_ads: 'AI广告与产品', stat_intermediary: '平台全程审核',
-        workflow_eyebrow: '合作流程', workflow_title: 'TRINOVA NEXEL AI 四步工作流',
-        workflow_subtitle: '安全高效的营销中介机制，保障广告质量与交易信任。',
-        step1_title: '工厂提交资料', step1_desc: '全球任意工厂注册并提交产品信息、图片与视频素材。',
-        step2_title: '审核与AI设计', step2_desc: '人工审核（医疗产品专项合规审查）并由AI制作高端广告。',
-        step3_title: '确认后发布', step3_desc: '经工厂确认满意后，多语言同步上线全球展示平台。',
-        step4_title: '询盘优先到平台', step4_desc: '采购商或医院询盘首先发送至 TRINOVA NEXEL AI 团队并转交工厂。',
-        med_banner_badge: '医疗广告合规', med_banner_title: '医疗与骨科植入物产品严格人工审核',
-        med_banner_desc: '严禁发布未经证实的医疗宣传或虚假评价，所有医疗广告发布前均须人工合规审查。',
-        med_banner_btn: '查看合规政策',
-        about_eyebrow: '关于平台', about_title: '用AI重新定义全球工业B2B营销',
-        about_intro: 'TRINOVA NEXEL AI 面向全球全行业工厂开放，融合AI广告创作与安全的中介询盘管理服务。',
-        about_vision_title: '全球愿景', about_vision_desc: '打造多语言数字桥梁，助力工厂高效开拓国际市场。',
-        about_model_title: '安全中介模式', about_model_desc: '所有采购商与医院询盘先由平台筛选审核，再对接认证工厂。',
-        about_ai_title: 'AI创意引擎', about_ai_desc: '将普通产品图升级为影棚级商业广告视觉与宣传视频。',
-        policy_title: '医疗及敏感产品广告合规政策',
-        policy_desc: '针对医疗器械与骨科植入物等产品，平台执行强制人工审核制度，杜绝夸大宣传与虚假背书。',
-        factories_eyebrow: '全球工厂', factories_title: '认证工厂与供应商名录',
-        back_to_factories: '返回工厂名录', verified_badge: '认证工厂', view_factory_btn: '查看详情',
-        inquire_via_platform: '通过 TRINOVA NEXEL AI 询盘',
-        products_eyebrow: 'AI广告展厅', products_title: '精选AI制作产品广告',
-        products_subtitle: '按行业筛选认证广告，医疗产品均附带合规审核标识。',
-        cat_all: '全部', cat_medical: '医疗产品', cat_industrial: '工业设备', cat_energy: '新能源', cat_consumer: '包装消费',
-        med_reviewed_badge: '已审核 · 符合规范', med_disclaimer: 'B2B展示广告 — 不含未经证实的医疗声明。',
-        request_info_btn: '咨询 / 获取报价',
-        services_eyebrow: '服务与套餐', services_title: 'AI广告设计与制作服务',
-        services_subtitle: '为全球制造企业量身定制的高转化营销方案。',
-        srv1_title: 'AI产品视觉设计', srv1_desc: '影棚级商业海报与高转化B2B产品图制作。',
-        srv2_title: 'AI商业视频制作', srv2_desc: '适合全球B2B平台与社媒投放的宣传短视频。',
-        srv3_title: '多语言全球发布', srv3_desc: '地道多语言本地化展示，触达亚欧及中东买家。',
-        pkg1_name: '入门版 (Starter)', pkg2_name: '全球专业版 (Global Pro)', pkg3_name: '企业定制版 (Enterprise)',
-        pkg_period: '/ 周期', pkg_popular: '最受欢迎', pkg3_price: '定制报价', pkg_btn: '申请此套餐',
-        pkg1_f1: '5张AI设计广告图', pkg1_f2: '专属工厂展示页', pkg1_f3: '阿语/英语双语发布', pkg1_f4: '买家询盘转交服务',
-        pkg2_f1: '15张广告图 + 2条AI视频', pkg2_f2: '首页重点推荐位', pkg2_f3: '4国语言同步发布', pkg2_f4: '医疗合规审核支持',
-        pkg3_f1: '无限量广告创意制作', pkg3_f2: '分国家B2B精准推广', pkg3_f3: '询盘最高优先级对接', pkg3_f4: '月度效果数据报告',
-        reg_eyebrow: '商业合作', reg_title: '申请新广告 / 工厂入驻',
-        reg_subtitle: '提交您的工厂与产品信息，我们将在审核后为您提供AI广告方案。',
-        live_db_notice: '已连接云端数据库 — 提交后直接进入管理后台审核',
-        form_company: '工厂 / 公司名称 *', form_country: '所在国家 *', form_sector: '所属行业 *', form_package: '意向套餐',
-        form_email: '官方邮箱 *', form_media: '产品图片/视频链接（选填）',
-        form_details: '产品详情与规格 *', form_submit_factory: '提交审核',
-        contact_eyebrow: '联系我们', contact_title: '联系 TRINOVA NEXEL AI 团队',
-        contact_subtitle: '欢迎全球工厂、医院、经销商及采购商垂询合作。',
-        contact_info_title: '官方联系方式', contact_email_label: '商务邮箱',
-        contact_hours_label: '响应时间', contact_hours_val: '全球时区24小时内响应',
-        intermediary_card_title: '您是采购商、医院或经销商吗？',
-        intermediary_card_desc: '所有产品询盘将首先发送至 TRINOVA NEXEL AI 团队，核实后为您对接认证工厂。',
-        modal_title: '产品咨询 / 联系供应商',
-        modal_intermediary_note: '您的询盘将优先发送至 TRINOVA NEXEL AI 团队。',
-        modal_subject: '咨询产品 / 工厂', modal_name: '姓名 / 机构 *', modal_email: '电子邮箱 *',
-        modal_msg: '采购数量或咨询内容 *', modal_send: '立即发送询盘',
-        confirm_factory_title: '工厂申请已收到', confirm_factory_body: '已保存到云端数据库（待审核）。',
-        confirm_buyer_title: '询盘已成功发送', confirm_buyer_body: '您的消息已优先送达 TRINOVA NEXEL AI 团队，我们将尽快协调回复。',
-        admin_login_title: '管理后台登录', admin_login_sub: '请使用管理员账号登录。',
-        admin_password: '密码', admin_signin_btn: '登录', admin_dash_title: '管理员控制台',
-        admin_logout: '退出登录', admin_stat_factories: '工厂总数', admin_stat_products: '已发布广告',
-        admin_stat_pending: '待审核申请', admin_stat_inquiries: '采购询盘',
-        admin_tab_requests: '工厂申请', admin_tab_inquiries: '采购询盘',
-        admin_tab_factories: '管理工厂', admin_tab_products: '管理产品与广告',
-        close_btn: '关闭', footer_copy: '© 2026 TRINOVA NEXEL AI. 版权所有。'
+        dir: "ltr",
+        brandTag: "面向全球工厂与企业的 AI 广告平台",
+        navAbout: "关于我们", navFactories: "工厂库", navAds: "广告案例",
+        navProducts: "产品", navServices: "AI 服务", navForms: "提交申请", navContact: "联系我们",
+        heroTitle: "连接全球工厂与买家的 AI 广告平台",
+        heroDesc: "TRINOVA NEXEL AI 为工厂制作 AI 视频与广告，所有买家与医院询盘先由您审核与转交。",
+        ytBanner: "点击前往 YouTube 查看此前工厂广告频道",
+        waBtn: "WhatsApp", callBtn: "电话",
+        aboutTitle: "公司与撮合流程",
+        aboutDesc: "审核工厂资料、确认后制作 AI 广告、统一接收并分配买家询盘。",
+        adsTitle: "工厂广告（直达 YouTube）",
+        adsDesc: "点击广告区域直达 YouTube；WhatsApp 与电话按钮独立。",
+        medicalNote: "医疗广告审核：医疗及骨科类内容须经合规审核后发布，严禁虚假宣传。",
+        factoriesTitle: "全部工厂", factoriesDesc: "打开工厂详情页并通过中介提交询盘。",
+        productsTitle: "产品展示", productsDesc: "询盘优先送达 TRINOVA NEXEL AI。",
+        servicesTitle: "AI 广告服务与套餐",
+        formsTitle: "广告申请、合作与买家询盘",
+        formsDesc: "当前为本地临时保存，下一步接入 Supabase 数据库。"
+      },
+      ja: {
+        dir: "ltr",
+        brandTag: "工場・企業向けグローバルAI広告プラットフォーム",
+        navAbout: "会社概要", navFactories: "工場一覧", navAds: "広告事例",
+        navProducts: "製品", navServices: "AIサービス", navForms: "各種申請", navContact: "お問い合わせ",
+        heroTitle: "世界中の工場とバイヤーをつなぐAI広告",
+        heroDesc: "TRINOVA NEXEL AIはAI動画・広告を制作し、バイヤーや病院からの問い合わせをまず貴社で受け付けます。",
+        ytBanner: "YouTubeで過去の工場広告チャンネルを見る",
+        waBtn: "WhatsApp", callBtn: "電話",
+        aboutTitle: "仕組みと仲介フロー",
+        aboutDesc: "工場審査、承認後のAI広告制作、問い合わせの集約と引き継ぎ。",
+        adsTitle: "工場広告（YouTube直結）",
+        adsDesc: "広告枠はYouTubeへ直結し、WhatsAppと電話ボタンは独立しています。",
+        medicalNote: "医療広告審査：医療・整形外科関連は公開前に審査が必要で、根拠のない主張は禁止です。",
+        factoriesTitle: "工場・企業一覧", factoriesDesc: "個別ページから問い合わせを送信できます。",
+        productsTitle: "掲載製品", productsDesc: "問い合わせはまずTRINOVA NEXEL AIに届きます。",
+        servicesTitle: "AI広告サービス・プラン",
+        formsTitle: "広告依頼・提携・バイヤー相談",
+        formsDesc: "Supabase連携前の仮保存です。"
       }
     };
 
-    // Default seed data (used if Firestore is empty)
-    const SEED_FACTORIES = [
-      {
-        id: 'meditech-de', sector: 'medical', isMedical: true, accent: 'from-sky-600 to-cyan-400',
-        country: { ar: 'ألمانيا', en: 'Germany', fr: 'Allemagne', zh: '德国' },
-        name: { ar: 'Apex OrthoMed', en: 'Apex OrthoMed', fr: 'Apex OrthoMed', zh: 'Apex OrthoMed' },
-        desc: {
-          ar: 'تصنيع أنظمة زراعة العظام والشرائح الطبية الدقيقة للمستشفيات وفق معايير الجودة العالمية.',
-          en: 'Precision orthopedic implant systems and surgical titanium plates manufactured for hospitals worldwide.',
-          fr: 'Implants orthopédiques de précision et plaques en titane pour hôpitaux.',
-          zh: '为全球医院制造高精度骨科植入系统与医用钛板。'
-        }
-      },
-      {
-        id: 'titan-cn', sector: 'industrial', isMedical: false, accent: 'from-blue-800 to-indigo-500',
-        country: { ar: 'الصين', en: 'China', fr: 'Chine', zh: '中国' },
-        name: { ar: 'Titan CNC Industries', en: 'Titan CNC Industries', fr: 'Titan CNC Industries', zh: '泰坦数控工业' },
-        desc: {
-          ar: 'خطوط إنتاج آلية ومكائن CNC عالية السرعة لقطاعات التصنيع الثقيل والسيارات.',
-          en: 'Automated CNC machining centers and industrial robotics built for heavy manufacturing lines.',
-          fr: 'Centres d’usinage CNC automatisés et robotique industrielle.',
-          zh: '面向重工业与汽车制造的高速自动化数控机床与机器人产线。'
-        }
-      },
-      {
-        id: 'solaris-tr', sector: 'energy', isMedical: false, accent: 'from-cyan-600 to-teal-400',
-        country: { ar: 'تركيا', en: 'Turkey', fr: 'Turquie', zh: '土耳其' },
-        name: { ar: 'Solaris Volt Energy', en: 'Solaris Volt Energy', fr: 'Solaris Volt Energy', zh: 'Solaris 光伏能源' },
-        desc: {
-          ar: 'ألواح شمسية عالية الكفاءة وأنظمة تخزين طاقة للمشاريع التجارية والمصانع.',
-          en: 'High-efficiency monocrystalline solar panels and commercial battery storage systems.',
-          fr: 'Panneaux solaires haute efficacité et stockage d’énergie commercial.',
-          zh: '高效单晶太阳能组件与商业储能系统制造商。'
-        }
-      },
-      {
-        id: 'packnova-it', sector: 'consumer', isMedical: false, accent: 'from-navy-800 to-techblue-600',
-        country: { ar: 'إيطاليا', en: 'Italy', fr: 'Italie', zh: '意大利' },
-        name: { ar: 'PackNova Solutions', en: 'PackNova Solutions', fr: 'PackNova Solutions', zh: 'PackNova 包装科技' },
-        desc: {
-          ar: 'حلول تغليف ذكية وصديقة للبيئة للأغذية والأدوية والمنتجات الاستهلاكية.',
-          en: 'Smart eco-friendly packaging lines for food, pharma, and global consumer brands.',
-          fr: 'Solutions d’emballage écologiques pour l’agroalimentaire et la pharmacie.',
-          zh: '面向食品、医药与消费品牌的环保智能包装解决方案。'
-        }
-      }
-    ];
-
-    const SEED_PRODUCTS = [
-      {
-        id: 'p1', factoryId: 'meditech-de', sector: 'medical', isMedical: true, medicalApproved: true,
-        title: { ar: 'نظام تثبيت العظام بالتيتانيوم', en: 'Titanium Orthopedic Fixation Kit', fr: 'Kit de Fixation Orthopédique Titane', zh: '医用钛合金骨科固定系统' },
-        factoryName: 'Apex OrthoMed',
-        image: 'https://placehold.co/640x400/0B192C/22D3EE?text=ORTHOPEDIC+SYSTEM'
-      },
-      {
-        id: 'p2', factoryId: 'titan-cn', sector: 'industrial', isMedical: false, medicalApproved: true,
-        title: { ar: 'ماكينة CNC خماسية المحاور', en: '5-Axis High-Speed CNC Center', fr: 'Centre CNC 5 Axes Haute Vitesse', zh: '五轴高速数控加工中心' },
-        factoryName: 'Titan CNC Industries',
-        image: 'https://placehold.co/640x400/102542/FFFFFF?text=CNC+MACHINERY'
-      },
-      {
-        id: 'p3', factoryId: 'solaris-tr', sector: 'energy', isMedical: false, medicalApproved: true,
-        title: { ar: 'ألواح طاقة شمسية 600W', en: '600W Bifacial Solar Modules', fr: 'Panneaux Solaires Bifaciaux 600W', zh: '600W 双面高效光伏组件' },
-        factoryName: 'Solaris Volt Energy',
-        image: 'https://placehold.co/640x400/071120/67E8F9?text=SOLAR+600W'
-      },
-      {
-        id: 'p4', factoryId: 'packnova-it', sector: 'consumer', isMedical: false, medicalApproved: true,
-        title: { ar: 'خط تغليف غذائي آلي', en: 'Automated Eco Packaging Line', fr: 'Ligne d’Emballage Écologique', zh: '全自动环保食品包装线' },
-        factoryName: 'PackNova Solutions',
-        image: 'https://placehold.co/640x400/1D4ED8/FFFFFF?text=SMART+PACKAGING'
-      }
-    ];
-
-    let FACTORIES = [...SEED_FACTORIES];
-    let PRODUCTS = [...SEED_PRODUCTS];
-    let FACTORY_REQUESTS = [];
-    let BUYER_INQUIRIES = [];
-
-    let currentLang = 'ar';
-    let currentFilter = 'all';
-
-    // Helper to safely get localized text whether value is string or i18n map
-    function loc(val) {
-      if (!val) return '';
-      if (typeof val === 'string') return val;
-      return val[currentLang] || val.en || val.ar || '';
-    }
-
-    function detectLanguage() {
-      try {
-        const saved = localStorage.getItem('trinova_lang');
-        if (saved && I18N[saved]) return saved;
-        const browserLang = (navigator.language || 'ar').slice(0, 2).toLowerCase();
-        if (I18N[browserLang]) return browserLang;
-        return 'ar';
-      } catch (e) {
-        return 'ar';
-      }
-    }
-
-    function setLanguage(lang) {
-      if (!I18N[lang]) return;
-      currentLang = lang;
-      try { localStorage.setItem('trinova_lang', lang); } catch (e) {}
-
-      const html = document.documentElement;
-      html.lang = lang;
-      html.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('langSwitcher').value = lang;
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (I18N[lang][key]) el.textContent = I18N[lang][key];
-      });
-
-      renderFactories();
-      renderProducts(currentFilter);
-      if (isAdminAuthed) renderAdminAll();
-    }
-
-    function navigate(viewId) {
-      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
-      const target = document.getElementById('view-' + viewId);
-      if (target) target.classList.add('active');
-
-      document.querySelectorAll('.nav-link').forEach(btn => {
-        btn.classList.toggle('text-cyanbrand-400', btn.getAttribute('data-nav') === viewId);
-      });
-
-      window.location.hash = viewId;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleMobileMenu(forceState) {
-      const menu = document.getElementById('mobileMenu');
-      const ham = document.getElementById('hamburgerIcon');
-      const close = document.getElementById('closeMenuIcon');
-      const isHidden = menu.classList.contains('hidden');
-      const show = typeof forceState === 'boolean' ? forceState : isHidden;
-
-      menu.classList.toggle('hidden', !show);
-      ham.classList.toggle('hidden', show);
-      close.classList.toggle('hidden', !show);
-    }
-
-    function renderFactories() {
-      const container = document.getElementById('factoriesGrid');
-      if (!container) return;
-      const t = I18N[currentLang];
-      container.innerHTML = FACTORIES.map(f => `
-        <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-card hover-lift flex flex-col">
-          <div class="h-28 bg-gradient-to-br ${f.accent || 'from-navy-800 to-techblue-600'} p-5 flex items-start justify-between">
-            <span class="bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full">${loc(f.country)}</span>
-            <span class="bg-navy-950/75 text-cyanbrand-300 text-[11px] font-bold px-3 py-1 rounded-full">✓ ${t.verified_badge}</span>
-          </div>
-          <div class="p-6 flex-1 flex flex-col">
-            <h3 class="text-xl font-extrabold text-navy-900 mb-2">${loc(f.name)}</h3>
-            <p class="text-slate-600 text-sm leading-relaxed flex-1 mb-5">${loc(f.desc)}</p>
-            <div class="flex gap-2">
-              <button onclick="openFactoryDetail('${f.id}')" class="flex-1 bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold py-3 rounded-xl transition">${t.view_factory_btn}</button>
-              <button onclick="openInquiryModal('${loc(f.name)}')" class="px-3.5 py-3 rounded-xl bg-cyanbrand-500/15 hover:bg-cyanbrand-500/25 text-navy-900 text-xs font-bold transition">✉</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function openFactoryDetail(factoryId) {
-      const f = FACTORIES.find(x => x.id === factoryId);
-      if (!f) return;
-      const t = I18N[currentLang];
-      const relatedProducts = PRODUCTS.filter(p => p.factoryId === factoryId && (!p.isMedical || p.medicalApproved !== false));
-
-      document.getElementById('factoryDetailContainer').innerHTML = `
-        <div class="bg-navy-950 text-white rounded-3xl p-6 sm:p-10 mb-8 border border-cyanbrand-400/20">
-          <div class="flex flex-wrap items-center gap-2 mb-4">
-            <span class="bg-cyanbrand-500/20 text-cyanbrand-300 text-xs font-bold px-3 py-1 rounded-full">✓ ${t.verified_badge}</span>
-            <span class="bg-white/10 text-white text-xs font-bold px-3 py-1 rounded-full">${loc(f.country)}</span>
-            ${f.isMedical ? `<span class="bg-emerald-500/20 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full">${t.med_reviewed_badge}</span>` : ''}
-          </div>
-          <h1 class="text-3xl sm:text-4xl font-black mb-3">${loc(f.name)}</h1>
-          <p class="text-slate-300 max-w-2xl leading-relaxed mb-6">${loc(f.desc)}</p>
-          <button onclick="openInquiryModal('${loc(f.name)}')" class="btn-primary text-white font-bold px-6 py-3.5 rounded-2xl text-sm">${t.inquire_via_platform}</button>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          ${relatedProducts.map(p => productCardHTML(p)).join('')}
-        </div>
-      `;
-      navigate('factory-detail');
-    }
-
-    function productCardHTML(p) {
-      const t = I18N[currentLang];
-      return `
-        <div class="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-card hover-lift flex flex-col">
-          <div class="relative aspect-[16/10] bg-navy-900 overflow-hidden">
-            <img src="${p.image || 'https://placehold.co/640x400/0B192C/22D3EE?text=TRINOVA+AI'}" alt="${loc(p.title)}" onerror="this.src='https://placehold.co/640x400/0B192C/22D3EE?text=TRINOVA+AI'" class="w-full h-full object-cover" />
-            ${p.isMedical ? `<span class="absolute top-3 start-3 bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">✓ ${t.med_reviewed_badge}</span>` : ''}
-          </div>
-          <div class="p-5 flex-1 flex flex-col">
-            <div class="text-xs font-bold text-techblue-600 mb-1">${p.factoryName || ''}</div>
-            <h3 class="font-extrabold text-lg text-navy-900 mb-2">${loc(p.title)}</h3>
-            ${p.isMedical ? `<p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mb-4">${t.med_disclaimer}</p>` : '<div class="flex-1"></div>'}
-            <button onclick="openInquiryModal('${loc(p.title)} — ${p.factoryName || ''}')" class="mt-auto w-full btn-primary text-white text-xs sm:text-sm font-bold py-3 rounded-xl">${t.request_info_btn}</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderProducts(filter = 'all') {
-      currentFilter = filter;
-      const container = document.getElementById('productsGrid');
-      if (!container) return;
-      // Medical ads MUST be approved before appearing publicly
-      const visible = PRODUCTS.filter(p => !p.isMedical || p.medicalApproved !== false);
-      const list = filter === 'all' ? visible : visible.filter(p => p.sector === filter);
-      container.innerHTML = list.map(productCardHTML).join('');
-    }
-
-    function filterProducts(cat) {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        const active = btn.getAttribute('data-filter') === cat;
-        btn.className = active
-          ? 'filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cyanbrand-500 text-navy-950 shrink-0 transition'
-          : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 hover:bg-navy-700 shrink-0 transition';
-      });
-      renderProducts(cat);
-    }
-
-    function selectPackage(pkgName) {
-      document.getElementById('selectedPackageInput').value = pkgName;
-      navigate('register');
-    }
-
-    function openInquiryModal(subject = 'General Product Inquiry') {
-      document.getElementById('inquirySubject').value = subject;
-      document.getElementById('inquiryModal').classList.remove('hidden');
-    }
-    function closeInquiryModal() {
-      document.getElementById('inquiryModal').classList.add('hidden');
-    }
-
-    function showConfirm(title, body, ticket) {
-      document.getElementById('confirmTitle').textContent = title;
-      document.getElementById('confirmBody').textContent = body;
-      document.getElementById('confirmTicket').textContent = ticket;
-      document.getElementById('confirmDialog').classList.remove('hidden');
-    }
-    function closeConfirmDialog() {
-      document.getElementById('confirmDialog').classList.add('hidden');
-    }
-
-    // ==================== FIRESTORE SUBMISSIONS ====================
-    async function handleFactorySubmit(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const ticket = 'TNX-F-' + Math.floor(100000 + Math.random() * 900000);
-      const record = {
-        ticket,
-        company: fd.get('company'),
-        country: fd.get('country'),
-        sector: fd.get('sector'),
-        package: fd.get('package'),
-        email: fd.get('email'),
-        mediaLink: fd.get('mediaLink') || '',
-        details: fd.get('details'),
-        status: 'Pending Review',
-        createdAt: Date.now()
-      };
-
-      if (db && currentUser) {
-        try {
-          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'factory_requests'), record);
-        } catch (err) {
-          console.error('Error saving factory request:', err);
-          FACTORY_REQUESTS.unshift({ id: ticket, ...record });
-        }
-      } else {
-        FACTORY_REQUESTS.unshift({ id: ticket, ...record });
-      }
-
-      e.target.reset();
-      const t = I18N[currentLang];
-      showConfirm(t.confirm_factory_title, t.confirm_factory_body, 'Ticket: ' + ticket);
-      if (isAdminAuthed) renderAdminAll();
-    }
-
-    async function handleBuyerSubmit(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const ticket = 'TNX-B-' + Math.floor(100000 + Math.random() * 900000);
-      const record = {
-        ticket,
-        subject: fd.get('subject'),
-        buyerName: fd.get('buyerName'),
-        buyerEmail: fd.get('buyerEmail'),
-        message: fd.get('message'),
-        status: 'New',
-        createdAt: Date.now()
-      };
-
-      if (db && currentUser) {
-        try {
-          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'buyer_inquiries'), record);
-        } catch (err) {
-          console.error('Error saving buyer inquiry:', err);
-          BUYER_INQUIRIES.unshift({ id: ticket, ...record });
-        }
-      } else {
-        BUYER_INQUIRIES.unshift({ id: ticket, ...record });
-      }
-
-      closeInquiryModal();
-      e.target.reset();
-      const t = I18N[currentLang];
-      showConfirm(t.confirm_buyer_title, t.confirm_buyer_body, 'Ticket: ' + ticket);
-      if (isAdminAuthed) renderAdminAll();
-    }
-
-    // ==================== ADMIN AUTH & CRUD ====================
-    async function handleAdminLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('adminEmail').value.trim();
-      const pass = document.getElementById('adminPassword').value;
-      const errBox = document.getElementById('adminAuthError');
-      errBox.classList.add('hidden');
-
-      if (!auth) {
-        errBox.textContent = 'Firebase Auth is not initialized in this preview environment.';
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      try {
-        const cred = await signInWithEmailAndPassword(auth, email, pass);
-        currentUser = cred.user;
-        isAdminAuthed = true;
-        updateAdminUI();
-      } catch (err) {
-        errBox.textContent = err.message || 'Invalid credentials.';
-        errBox.classList.remove('hidden');
-      }
-    }
-
-    async function handleAdminLogout() {
-      if (auth) {
-        try { await signOut(auth); } catch (e) {}
-      }
-      isAdminAuthed = false;
-      updateAdminUI();
-    }
-
-    function updateAdminUI() {
-      document.getElementById('adminLoginGate').classList.toggle('hidden', isAdminAuthed);
-      document.getElementById('adminPanelContent').classList.toggle('hidden', !isAdminAuthed);
-      if (isAdminAuthed) {
-        document.getElementById('adminUserBadge').textContent = currentUser?.email || 'Admin';
-        renderAdminAll();
-      }
-    }
-
-    function switchAdminTab(tab) {
-      document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('atab-' + tab).classList.remove('hidden');
-      document.querySelectorAll('.admin-tab-btn').forEach(b => {
-        const active = b.getAttribute('data-atab') === tab;
-        b.className = active
-          ? 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shrink-0'
-          : 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-navy-900 shrink-0';
-      });
-    }
-
-    function renderAdminAll() {
-      document.getElementById('statFactoriesCount').textContent = FACTORIES.length;
-      document.getElementById('statProductsCount').textContent = PRODUCTS.length;
-      document.getElementById('statPendingCount').textContent = FACTORY_REQUESTS.filter(r => r.status === 'Pending Review').length;
-      document.getElementById('statInquiriesCount').textContent = BUYER_INQUIRIES.length;
-
-      // Requests List
-      document.getElementById('adminRequestsList').innerHTML = FACTORY_REQUESTS.length
-        ? FACTORY_REQUESTS.map(r => `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-extrabold text-navy-900">${r.company}</span>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${r.status === 'Approved' ? 'bg-emerald-100 text-emerald-700' : r.status === 'Rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800'}">${r.status}</span>
-            </div>
-            <div class="text-xs text-slate-500">${r.country} • ${r.sector} • ${r.package} • ${r.email}</div>
-            <p class="text-sm text-slate-700">${r.details}</p>
-            ${r.status === 'Pending Review' ? `
-              <div class="flex gap-2 pt-2">
-                <button onclick="approveFactoryRequest('${r.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 rounded-xl">Approve & Publish</button>
-                <button onclick="rejectFactoryRequest('${r.id}')" class="px-4 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold py-2 rounded-xl">Reject</button>
+    function renderLists() {
+      const adsGrid = document.getElementById("adsGrid");
+      adsGrid.innerHTML = adsData.map(ad => {
+        const msg = encodeURIComponent(`طلب معلومات/إعلان مشابه لـ: ${ad.factory} - ${ad.title}`);
+        return `
+          <article class="card">
+            <a class="yt-link" href="${YT_URL}" target="_blank" rel="noopener noreferrer">
+              <div class="yt-thumb">
+                <div class="yt-play">▶</div>
+                <div class="yt-caption">اضغط على اليوتيوب لمشاهدة القناة الإعلانات لمصانع اللي قبل</div>
               </div>
-            ` : ''}
-          </div>
-        `).join('')
-        : `<div class="col-span-2 text-center text-sm text-slate-500 py-8">No factory requests yet.</div>`;
-
-      // Buyer Inquiries List
-      document.getElementById('adminInquiriesList').innerHTML = BUYER_INQUIRIES.length
-        ? BUYER_INQUIRIES.map(q => `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-extrabold text-navy-900">${q.buyerName}</span>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cyanbrand-500/15 text-navy-900">${q.status}</span>
+            </a>
+            <div class="card-body">
+              <span class="badge ${ad.medical ? "badge-med" : ""}">${ad.medical ? "مراجعة طبية" : ad.factory}</span>
+              <h3>${ad.title}</h3>
             </div>
-            <div class="text-xs font-bold text-techblue-600">${q.subject}</div>
-            <div class="text-xs text-slate-500">${q.buyerEmail}</div>
-            <p class="text-sm text-slate-700">${q.message}</p>
-            <div class="flex gap-2 pt-2">
-              <button onclick="updateInquiryStatus('${q.id}','Contacted')" class="flex-1 bg-navy-900 text-white text-xs font-bold py-2 rounded-xl">Mark Contacted</button>
-              <button onclick="updateInquiryStatus('${q.id}','Forwarded to Factory')" class="flex-1 bg-cyanbrand-500 text-navy-950 text-xs font-bold py-2 rounded-xl">Forwarded to Factory</button>
+            <div class="card-actions">
+              <a class="btn btn-wa" href="https://wa.me/${WA_PHONE}?text=${msg}" target="_blank" rel="noopener noreferrer">اطلب مثله (واتساب)</a>
+              <a class="btn btn-call" href="tel:+${WA_PHONE}">اتصال</a>
             </div>
-          </div>
-        `).join('')
-        : `<div class="col-span-2 text-center text-sm text-slate-500 py-8">No buyer inquiries yet.</div>`;
+          </article>
+        `;
+      }).join("");
 
-      // Factories List
-      document.getElementById('adminFactoriesList').innerHTML = FACTORIES.map(f => `
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 flex items-start justify-between gap-3">
-          <div>
-            <div class="font-extrabold text-navy-900 text-sm">${loc(f.name)}</div>
-            <div class="text-xs text-slate-500">${loc(f.country)} • ${f.sector}</div>
-          </div>
-          <button onclick="deleteFactory('${f.id}')" class="text-xs font-bold text-red-600 hover:underline">Delete</button>
-        </div>
-      `).join('');
+      const factoriesGrid = document.getElementById("factoriesGrid");
+      factoriesGrid.innerHTML = factoriesData.map(f => `
+        <article class="card card-body">
+          <span class="badge">${f.country}</span>
+          <h3>${f.name}</h3>
+          <p style="color:var(--muted);font-size:14px;margin:8px 0 12px;">${f.desc}</p>
+          <button class="btn btn-outline" type="button" onclick="openFactory('${f.name.replace(/'/g, "\\'")}', '${f.desc.replace(/'/g, "\\'")}')">فتح صفحة المصنع</button>
+        </article>
+      `).join("");
 
-      // Products List
-      document.getElementById('adminProductsList').innerHTML = PRODUCTS.map(p => `
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="font-extrabold text-navy-900 text-sm">${loc(p.title)}</div>
-              <div class="text-xs text-slate-500">${p.factoryName} • ${p.sector}</div>
-            </div>
-            <button onclick="deleteProduct('${p.id}')" class="text-xs font-bold text-red-600 hover:underline">Delete</button>
-          </div>
-          ${p.isMedical ? `
-            <button onclick="toggleMedicalApproval('${p.id}', ${p.medicalApproved === false})" class="w-full text-xs font-bold py-1.5 rounded-lg ${p.medicalApproved === false ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-800'}">
-              ${p.medicalApproved === false ? 'Hidden — Click to Approve Medical Ad' : '✓ Medical Compliant (Live)'}
-            </button>
-          ` : ''}
-        </div>
-      `).join('');
+      const productsGrid = document.getElementById("productsGrid");
+      productsGrid.innerHTML = productsData.map(p => {
+        const msg = encodeURIComponent(`استفسار مشتري عن المنتج: ${p.name} (${p.factory})`);
+        return `
+          <article class="card card-body">
+            <span class="badge">${p.tag}</span>
+            <h3>${p.name}</h3>
+            <p style="color:var(--muted);font-size:13px;margin:6px 0 12px;">${p.factory}</p>
+            <a class="btn btn-primary" href="https://wa.me/${WA_PHONE}?text=${msg}" target="_blank" rel="noopener noreferrer">طلب معلومات (عبر الوسيط)</a>
+          </article>
+        `;
+      }).join("");
     }
 
-    async function approveFactoryRequest(reqId) {
-      const r = FACTORY_REQUESTS.find(x => x.id === reqId);
-      if (!r) return;
-      const newFactory = {
-        sector: r.sector, isMedical: r.sector === 'medical', accent: 'from-techblue-600 to-cyanbrand-400',
-        name: r.company, country: r.country, desc: r.details
-      };
-      if (db && currentUser) {
-        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'factory_requests', reqId), { status: 'Approved' });
-        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'factories'), newFactory);
-      } else {
-        r.status = 'Approved';
-        FACTORIES.unshift({ id: 'f-' + Date.now(), ...newFactory });
-        renderFactories();
-        renderAdminAll();
-      }
+    function openFactory(name, desc) {
+      document.getElementById("modalTitle").textContent = name;
+      document.getElementById("modalDesc").textContent = desc;
+      document.getElementById("modalWa").href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent("طلب معلومات عن المصنع: " + name)}`;
+      document.getElementById("factoryModal").classList.add("open");
+    }
+    function closeModal(e) {
+      if (e.target.id === "factoryModal") e.target.classList.remove("open");
     }
 
-    async function rejectFactoryRequest(reqId) {
-      if (db && currentUser) {
-        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'factory_requests', reqId), { status: 'Rejected' });
-      } else {
-        const r = FACTORY_REQUESTS.find(x => x.id === reqId);
-        if (r) r.status = 'Rejected';
-        renderAdminAll();
-      }
-    }
-
-    async function updateInquiryStatus(inqId, status) {
-      if (db && currentUser) {
-        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'buyer_inquiries', inqId), { status });
-      } else {
-        const q = BUYER_INQUIRIES.find(x => x.id === inqId);
-        if (q) q.status = status;
-        renderAdminAll();
-      }
-    }
-
-    async function handleAdminAddFactory(e) {
+    function submitLead(e, type, statusId) {
       e.preventDefault();
-      const fd = new FormData(e.target);
-      const item = {
-        name: fd.get('name'), country: fd.get('country'), sector: fd.get('sector'),
-        desc: fd.get('desc'), isMedical: fd.get('sector') === 'medical', accent: 'from-navy-800 to-cyanbrand-500'
-      };
-      if (db && currentUser) {
-        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'factories'), item);
-      } else {
-        FACTORIES.unshift({ id: 'f-' + Date.now(), ...item });
-        renderFactories();
-        renderAdminAll();
-      }
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const list = JSON.parse(localStorage.getItem("trinova_leads") || "[]");
+      list.unshift({ type, ...data, at: new Date().toISOString() });
+      localStorage.setItem("trinova_leads", JSON.stringify(list));
+      const box = document.getElementById(statusId);
+      box.style.display = "block";
+      box.textContent = "تم حفظ الطلب محلياً للاختبار؛ وللإرسال الفوري اضغط واتساب (+967784681260).";
       e.target.reset();
     }
 
-    async function handleAdminAddProduct(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const isMed = fd.get('sector') === 'medical';
-      const item = {
-        title: fd.get('title'), factoryName: fd.get('factoryName'), sector: fd.get('sector'),
-        isMedical: isMed, medicalApproved: isMed ? !!fd.get('medicalApproved') : true,
-        image: fd.get('image') || 'https://placehold.co/640x400/0B192C/22D3EE?text=TRINOVA+AI'
-      };
-      if (db && currentUser) {
-        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'products'), item);
-      } else {
-        PRODUCTS.unshift({ id: 'p-' + Date.now(), ...item });
-        renderProducts(currentFilter);
-        renderAdminAll();
-      }
-      e.target.reset();
+    function applyLang(lang) {
+      const pack = i18n[lang] || i18n.ar;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = pack.dir;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (pack[k]) el.textContent = pack[k];
+      });
     }
 
-    async function deleteFactory(id) {
-      if (db && currentUser) {
-        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'factories', id));
-      } else {
-        FACTORIES = FACTORIES.filter(f => f.id !== id);
-        renderFactories();
-        renderAdminAll();
-      }
-    }
+    const langSelect = document.getElementById("langSelect");
+    const detected = (navigator.language || "ar").slice(0, 2).toLowerCase();
+    const initialLang = i18n[detected] ? detected : "ar";
+    langSelect.value = initialLang;
+    applyLang(initialLang);
+    langSelect.addEventListener("change", () => applyLang(langSelect.value));
 
-    async function deleteProduct(id) {
-      if (db && currentUser) {
-        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
-      } else {
-        PRODUCTS = PRODUCTS.filter(p => p.id !== id);
-        renderProducts(currentFilter);
-        renderAdminAll();
-      }
-    }
-
-    async function toggleMedicalApproval(id, newState) {
-      if (db && currentUser) {
-        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id), { medicalApproved: newState });
-      } else {
-        const p = PRODUCTS.find(x => x.id === id);
-        if (p) p.medicalApproved = newState;
-        renderProducts(currentFilter);
-        renderAdminAll();
-      }
-    }
-
-    // Subscribe to real-time Firestore collections
-    function startRealtimeSync() {
-      if (!db || !currentUser) return;
-      const base = ['artifacts', appId, 'public', 'data'];
-
-      onSnapshot(collection(db, ...base, 'factories'), (snap) => {
-        if (!snap.empty) {
-          FACTORIES = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        }
-        renderFactories();
-        if (isAdminAuthed) renderAdminAll();
-      }, (err) => console.warn('Factories snapshot error:', err));
-
-      onSnapshot(collection(db, ...base, 'products'), (snap) => {
-        if (!snap.empty) {
-          PRODUCTS = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        }
-        renderProducts(currentFilter);
-        if (isAdminAuthed) renderAdminAll();
-      }, (err) => console.warn('Products snapshot error:', err));
-
-      onSnapshot(collection(db, ...base, 'factory_requests'), (snap) => {
-        FACTORY_REQUESTS = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        if (isAdminAuthed) renderAdminAll();
-      }, (err) => console.warn('Requests snapshot error:', err));
-
-      onSnapshot(collection(db, ...base, 'buyer_inquiries'), (snap) => {
-        BUYER_INQUIRIES = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        if (isAdminAuthed) renderAdminAll();
-      }, (err) => console.warn('Inquiries snapshot error:', err));
-    }
-
-    // Expose functions globally for inline HTML handlers
-    Object.assign(window, {
-      setLanguage, navigate, toggleMobileMenu, openFactoryDetail, filterProducts,
-      selectPackage, openInquiryModal, closeInquiryModal, closeConfirmDialog,
-      handleFactorySubmit, handleBuyerSubmit, handleAdminLogin, handleAdminLogout,
-      switchAdminTab, approveFactoryRequest, rejectFactoryRequest, updateInquiryStatus,
-      handleAdminAddFactory, handleAdminAddProduct, deleteFactory, deleteProduct, toggleMedicalApproval
-    });
-
-    // Initialize Auth & App
-    window.addEventListener('DOMContentLoaded', async () => {
-      setLanguage(detectLanguage());
-      const hashView = window.location.hash.replace('#', '');
-      if (hashView && document.getElementById('view-' + hashView)) navigate(hashView);
-
-      if (auth) {
-        try {
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            const cred = await signInWithCustomToken(auth, __initial_auth_token);
-            currentUser = cred.user;
-          } else {
-            const cred = await signInAnonymously(auth);
-            currentUser = cred.user;
-          }
-          startRealtimeSync();
-        } catch (err) {
-          console.warn('Auth init warning:', err);
-        }
-
-        onAuthStateChanged(auth, (user) => {
-          currentUser = user;
-          isAdminAuthed = !!(user && !user.isAnonymous);
-          updateAdminUI();
-        });
-      }
-    });
+    renderLists();
   </script>
 </body>
 </html>
-<div style="position:fixed;bottom:16px;left:16px;z-index:9999;display:flex;gap:8px;direction:rtl;">
-  <a href="https://wa.me/967784681260" target="_blank" style="background:#16a34a;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:bold;">واتساب</a>
-  <a href="tel:+967784681260" style="background:#111827;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:bold;">اتصال</a>
-</div>
-<!-- TRINOVA NEXEL AI: Contact + Client Video Portfolio -->
-<div id="trinova-contact-bar" dir="rtl" style="position:fixed;bottom:16px;left:16px;z-index:99999;display:flex;gap:8px;font-family:Cairo,sans-serif;">
-  <a href="https://wa.me/967784681260?text=مرحباً%20ترينوفا%20نيكسل%20أريد%20الاستفسار" target="_blank" style="background:#16a34a;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:bold;box-shadow:0 6px 18px rgba(0,0,0,.35);">واتساب</a>
-  <a href="tel:+967784681260" style="background:#111827;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:bold;box-shadow:0 6px 18px rgba(0,0,0,.35);">اتصال</a>
-</div>
-
-<section id="trinova-portfolio" dir="rtl" style="max-width:1020px;margin:36px auto 90px;padding:16px;font-family:Cairo,sans-serif;">
-  <h2 style="color:#fff;font-size:22px;margin:0 0 6px;">نماذج إعلانات صممناها للمصانع والشركات</h2>
-  <p style="color:#94a3b8;font-size:14px;margin:0 0 18px;">فيديوهات إعلانية منفذة لعملائنا — اختر الإعلان واطلب مثلَه مباشرة.</p>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
-    <div style="background:#0f172a;border:1px solid #1e293b;border-radius:16px;overflow:hidden;">
-      <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" title="إعلان مصنع 1" style="width:100%;aspect-ratio:16/9;border:0;" allowfullscreen loading="lazy"></iframe>
-      <div style="padding:14px;">
-        <div style="color:#38bdf8;font-size:12px;">مصنع / شركة 1</div>
-        <div style="color:#fff;font-weight:bold;margin:4px 0 10px;">عنوان الفيديو الإعلاني</div>
-        <a href="https://wa.me/967784681260?text=أريد%20إعلاناً%20مشابهاً%20لفيديو%20المصنع%201" target="_blank" style="display:inline-block;background:#16a34a;color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-size:14px;">اطلب مثله</a>
-      </div>
-    </div>
-
-    <div style="background:#0f172a;border:1px solid #1e293b;border-radius:16px;overflow:hidden;">
-      <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" title="إعلان مصنع 2" style="width:100%;aspect-ratio:16/9;border:0;" allowfullscreen loading="lazy"></iframe>
-      <div style="padding:14px;">
-        <div style="color:#38bdf8;font-size:12px;">مصنع / شركة 2</div>
-        <div style="color:#fff;font-weight:bold;margin:4px 0 10px;">عنوان الفيديو الإعلاني</div>
-        <a href="https://wa.me/967784681260?text=أريد%20إعلاناً%20مشابهاً%20لفيديو%20المصنع%202" target="_blank" style="display:inline-block;background:#16a34a;color:#fff;padding:8px 14px;border-radius:10px;text-decoration:none;font-size:14px;">اطلب مثله</a>
-      </div>
-    </div>
-  
-  </div>
-</section>
-<div class="portfolio-card">
-  <!-- رابط الإعلانات فقط: يفتح قناة يوتيوب -->
-  <a
-    href="https://youtube.com/@trinovanexelaiugcadsportfolio?si=wIefSKTNkjempEk4"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="yt-box"
-  >
-    اضغط على اليوتيوب لمشاهدة القناة الإعلانات لمصانع اللي قبل
-  </a>
-
-  <!-- أزرار التواصل فقط: لا تفتح يوتيوب -->
-  <div class="contact-box">
-    <a href="https://wa.me/رقم_الواتساب?text=أريد%20طلب%20مثل%20هذا%20الإعلان" target="_blank" rel="noopener noreferrer">
-      اطلب مثله
-    </a>
-    <a href="https://wa.me/رقم_الواتساب" target="_blank" rel="noopener noreferrer">
-      واتساب
-    </a>
-    <a href="tel:رقم_الاتصال">
-      اتصال
-    </a>
-  </div>
-</div>
