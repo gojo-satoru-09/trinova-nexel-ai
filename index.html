@@ -33,7 +33,6 @@
       line-height: 1.65;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -96,7 +95,6 @@
       font-weight: 700;
     }
 
-    /* Hero */
     .hero {
       background: radial-gradient(circle at 80% 20%, rgba(14,165,164,0.28), transparent 55%),
                   linear-gradient(135deg, var(--navy), var(--navy-2));
@@ -138,7 +136,6 @@
     }
     .card-body { padding: 16px; }
 
-    /* YouTube Ad Card */
     .yt-link { display: block; text-decoration: none; color: #fff; }
     .yt-thumb {
       background: linear-gradient(145deg, #060d1a, #112647);
@@ -165,7 +162,6 @@
       padding: 0 16px 16px;
     }
 
-    /* Compliance Banner */
     .medical-box {
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
@@ -176,7 +172,6 @@
       margin-bottom: 18px;
     }
 
-    /* Forms */
     form { display: grid; gap: 12px; }
     label { font-size: 13px; font-weight: 700; color: var(--navy); }
     input, select, textarea {
@@ -198,7 +193,6 @@
       display: none;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(7,19,38,0.72);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
@@ -228,7 +222,7 @@
       <nav class="nav-links">
         <a href="#about" data-i18n="navAbout">عن الشركة</a>
         <a href="#factories" data-i18n="navFactories">المصانع</a>
-        <a href="#ads" data-i18n="navAds">إعلانات المصانع</a>
+        <a href="#ads" data-yt-open data-i18n="navAds">إعلانات المصانع</a>
         <a href="#products" data-i18n="navProducts">المنتجات</a>
         <a href="#services" data-i18n="navServices">خدمات AI</a>
         <a href="#forms" data-i18n="navForms">الطلبات</a>
@@ -257,10 +251,10 @@
         منصة TRINOVA NEXEL AI لإنتاج الفيديوهات والصور الإعلانية ونشر منتجات المصانع والشركات حول العالم. تصل جميع استفسارات المشترين إليك أولاً لتنسيقها وتحويلها للمصنع باحتراف.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-yt" href="https://youtube.com/@trinovanexelaiugcadsportfolio?si=g4gvJp8A7NKbx74f" target="_blank" rel="noopener noreferrer" data-i18n="ytBanner">
+        <a class="btn btn-yt" href="https://www.youtube.com/@trinovanexelaiugcadsportfolio" data-yt-open data-i18n="ytBanner">
           اضغط على اليوتيوب لمشاهدة القناة الإعلانات لمصانع اللي قبل
         </a>
-        <a class="btn btn-wa" href="https://wa.me/967784681260?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20TRINOVA%20NEXEL%20AI" target="_blank" rel="noopener noreferrer" data-i18n="waBtn">
+        <a class="btn btn-wa" href="https://wa.me/967784681260?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20TRINOVA%20NEXEL%20AI" rel="noopener noreferrer" data-i18n="waBtn">
           واتساب مباشر
         </a>
         <a class="btn btn-call" href="tel:+967784681260" data-i18n="callBtn">
@@ -271,7 +265,6 @@
   </section>
 
   <main class="container">
-    <!-- تعريف بالشركة -->
     <section id="about">
       <div class="sec-head">
         <h2 data-i18n="aboutTitle">تعريف بالشركة وآلية الوساطة</h2>
@@ -281,7 +274,6 @@
       </div>
     </section>
 
-    <!-- إعلانات المصانع (يوتيوب فقط في منطقة العرض) -->
     <section id="ads">
       <div class="sec-head">
         <h2 data-i18n="adsTitle">إعلانات المصانع (معرض يوتيوب المباشر)</h2>
@@ -295,7 +287,6 @@
       <div class="grid-2" id="adsGrid"></div>
     </section>
 
-    <!-- جميع المصانع -->
     <section id="factories">
       <div class="sec-head">
         <h2 data-i18n="factoriesTitle">جميع المصانع والشركات</h2>
@@ -304,7 +295,6 @@
       <div class="grid-3" id="factoriesGrid"></div>
     </section>
 
-    <!-- المنتجات -->
     <section id="products">
       <div class="sec-head">
         <h2 data-i18n="productsTitle">المنتجات المعتمدة</h2>
@@ -313,7 +303,6 @@
       <div class="grid-3" id="productsGrid"></div>
     </section>
 
-    <!-- خدمات الذكاء الاصطناعي -->
     <section id="services">
       <div class="sec-head">
         <h2 data-i18n="servicesTitle">خدمات تصميم الإعلانات بالذكاء الاصطناعي والباقات</h2>
@@ -337,7 +326,6 @@
       </div>
     </section>
 
-    <!-- النماذج: طلب إعلان / طلب تعاون / استفسار مشترين -->
     <section id="forms">
       <div class="sec-head">
         <h2 data-i18n="formsTitle">طلبات التعاون والإعلانات واستفسارات المشترين</h2>
@@ -391,7 +379,6 @@
       </div>
     </section>
 
-    <!-- تواصل معنا -->
     <section id="contact">
       <div class="card card-body" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
         <div>
@@ -399,22 +386,21 @@
           <p style="color:var(--muted);font-size:14px;">رقم الإدارة والوساطة: +967784681260</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <a class="btn btn-wa" href="https://wa.me/967784681260" target="_blank" rel="noopener noreferrer">واتساب</a>
+          <a class="btn btn-wa" href="https://wa.me/967784681260" rel="noopener noreferrer">واتساب</a>
           <a class="btn btn-call" href="tel:+967784681260">اتصال</a>
-          <a class="btn btn-yt" href="https://youtube.com/@trinovanexelaiugcadsportfolio?si=g4gvJp8A7NKbx74f" target="_blank" rel="noopener noreferrer">قناة اليوتيوب</a>
+          <a class="btn btn-yt" href="https://www.youtube.com/@trinovanexelaiugcadsportfolio" data-yt-open>قناة اليوتيوب</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- نافذة صفحة المصنع المستقلة -->
   <div class="modal-backdrop" id="factoryModal" onclick="closeModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
       <h3 id="modalTitle" style="color:var(--navy);margin-bottom:8px;"></h3>
       <p id="modalDesc" style="color:var(--muted);font-size:14px;margin-bottom:14px;"></p>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <a id="modalWa" class="btn btn-wa" target="_blank" rel="noopener noreferrer">طلب معلومات عبر الوسيط (واتساب)</a>
-        <a class="btn btn-yt" href="https://youtube.com/@trinovanexelaiugcadsportfolio?si=g4gvJp8A7NKbx74f" target="_blank" rel="noopener noreferrer">مشاهدة إعلانات القناة</a>
+        <a id="modalWa" class="btn btn-wa" rel="noopener noreferrer">طلب معلومات عبر الوسيط (واتساب)</a>
+        <a class="btn btn-yt" href="https://www.youtube.com/@trinovanexelaiugcadsportfolio" data-yt-open>مشاهدة إعلانات القناة</a>
         <button class="btn btn-outline" type="button" onclick="document.getElementById('factoryModal').classList.remove('open')">إغلاق</button>
       </div>
     </div>
@@ -425,7 +411,7 @@
   </footer>
 
   <script>
-    const YT_URL = "https://youtube.com/@trinovanexelaiugcadsportfolio?si=g4gvJp8A7NKbx74f";
+    const YT_URL = "https://www.youtube.com/@trinovanexelaiugcadsportfolio";
     const WA_PHONE = "967784681260";
 
     const adsData = [
@@ -448,8 +434,7 @@
 
     const i18n = {
       ar: {
-        dir: "rtl",
-        brandTag: "منصة إعلانات المصانع والشركات العالمية",
+        dir: "rtl", brandTag: "منصة إعلانات المصانع والشركات العالمية",
         navAbout: "عن الشركة", navFactories: "المصانع", navAds: "إعلانات المصانع",
         navProducts: "المنتجات", navServices: "خدمات AI", navForms: "الطلبات", navContact: "تواصل معنا",
         heroTitle: "إعلانات ذكاء اصطناعي تربط المصانع العالمية بالمشترين",
@@ -468,8 +453,7 @@
         formsDesc: "ملاحظة: هذه النسخة تحفظ الطلب محلياً على جهازك مؤقتاً لحين ربط قاعدة بيانات Supabase في الخطوة القادمة."
       },
       en: {
-        dir: "ltr",
-        brandTag: "Global AI Ads & Industrial Marketplace",
+        dir: "ltr", brandTag: "Global AI Ads & Industrial Marketplace",
         navAbout: "About", navFactories: "Factories", navAds: "Ad Showcase",
         navProducts: "Products", navServices: "AI Services", navForms: "Requests", navContact: "Contact",
         heroTitle: "AI Advertising Connecting Global Factories with Buyers",
@@ -488,8 +472,7 @@
         formsDesc: "Note: Local browser storage is temporary until Supabase database wiring in the next step."
       },
       fr: {
-        dir: "ltr",
-        brandTag: "Plateforme mondiale de publicités IA pour usines",
+        dir: "ltr", brandTag: "Plateforme mondiale de publicités IA pour usines",
         navAbout: "À propos", navFactories: "Usines", navAds: "Publicités",
         navProducts: "Produits", navServices: "Services IA", navForms: "Demandes", navContact: "Contact",
         heroTitle: "Publicités IA reliant les usines mondiales aux acheteurs",
@@ -508,8 +491,7 @@
         formsDesc: "Stockage local temporaire avant connexion à Supabase."
       },
       es: {
-        dir: "ltr",
-        brandTag: "Plataforma global de anuncios IA para fábricas",
+        dir: "ltr", brandTag: "Plataforma global de anuncios IA para fábricas",
         navAbout: "Nosotros", navFactories: "Fábricas", navAds: "Anuncios",
         navProducts: "Productos", navServices: "Servicios IA", navForms: "Solicitudes", navContact: "Contacto",
         heroTitle: "Anuncios con IA que conectan fábricas globales con compradores",
@@ -528,8 +510,7 @@
         formsDesc: "Guardado local temporal hasta conectar Supabase."
       },
       de: {
-        dir: "ltr",
-        brandTag: "Globale KI-Werbeplattform für Fabriken",
+        dir: "ltr", brandTag: "Globale KI-Werbeplattform für Fabriken",
         navAbout: "Über uns", navFactories: "Fabriken", navAds: "Anzeigen",
         navProducts: "Produkte", navServices: "KI-Dienste", navForms: "Anfragen", navContact: "Kontakt",
         heroTitle: "KI-Werbung für Fabriken und weltweite Einkäufer",
@@ -548,8 +529,7 @@
         formsDesc: "Lokaler Test-Speicher bis zur Supabase-Anbindung."
       },
       ru: {
-        dir: "ltr",
-        brandTag: "Глобальная платформа ИИ-рекламы для заводов",
+        dir: "ltr", brandTag: "Глобальная платформа ИИ-рекламы для заводов",
         navAbout: "О компании", navFactories: "Заводы", navAds: "Реклама",
         navProducts: "Товары", navServices: "ИИ-услуги", navForms: "Заявки", navContact: "Контакты",
         heroTitle: "ИИ-реклама, соединяющая заводы мира с покупателями",
@@ -568,8 +548,7 @@
         formsDesc: "Временное локальное сохранение до подключения Supabase."
       },
       zh: {
-        dir: "ltr",
-        brandTag: "面向全球工厂与企业的 AI 广告平台",
+        dir: "ltr", brandTag: "面向全球工厂与企业的 AI 广告平台",
         navAbout: "关于我们", navFactories: "工厂库", navAds: "广告案例",
         navProducts: "产品", navServices: "AI 服务", navForms: "提交申请", navContact: "联系我们",
         heroTitle: "连接全球工厂与买家的 AI 广告平台",
@@ -588,8 +567,7 @@
         formsDesc: "当前为本地临时保存，下一步接入 Supabase 数据库。"
       },
       ja: {
-        dir: "ltr",
-        brandTag: "工場・企業向けグローバルAI広告プラットフォーム",
+        dir: "ltr", brandTag: "工場・企業向けグローバルAI広告プラットフォーム",
         navAbout: "会社概要", navFactories: "工場一覧", navAds: "広告事例",
         navProducts: "製品", navServices: "AIサービス", navForms: "各種申請", navContact: "お問い合わせ",
         heroTitle: "世界中の工場とバイヤーをつなぐAI広告",
@@ -609,13 +587,24 @@
       }
     };
 
+    function bindYouTubeLinks(root = document) {
+      root.querySelectorAll("[data-yt-open]").forEach(el => {
+        el.setAttribute("href", YT_URL);
+        el.removeAttribute("target");
+        el.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          window.location.assign(YT_URL);
+        });
+      });
+    }
+
     function renderLists() {
       const adsGrid = document.getElementById("adsGrid");
       adsGrid.innerHTML = adsData.map(ad => {
         const msg = encodeURIComponent(`طلب معلومات/إعلان مشابه لـ: ${ad.factory} - ${ad.title}`);
         return `
           <article class="card">
-            <a class="yt-link" href="${YT_URL}" target="_blank" rel="noopener noreferrer">
+            <a class="yt-link" href="${YT_URL}" data-yt-open>
               <div class="yt-thumb">
                 <div class="yt-play">▶</div>
                 <div class="yt-caption">اضغط على اليوتيوب لمشاهدة القناة الإعلانات لمصانع اللي قبل</div>
@@ -626,7 +615,7 @@
               <h3>${ad.title}</h3>
             </div>
             <div class="card-actions">
-              <a class="btn btn-wa" href="https://wa.me/${WA_PHONE}?text=${msg}" target="_blank" rel="noopener noreferrer">اطلب مثله (واتساب)</a>
+              <a class="btn btn-wa" href="https://wa.me/${WA_PHONE}?text=${msg}" rel="noopener noreferrer">اطلب مثله (واتساب)</a>
               <a class="btn btn-call" href="tel:+${WA_PHONE}">اتصال</a>
             </div>
           </article>
@@ -651,10 +640,12 @@
             <span class="badge">${p.tag}</span>
             <h3>${p.name}</h3>
             <p style="color:var(--muted);font-size:13px;margin:6px 0 12px;">${p.factory}</p>
-            <a class="btn btn-primary" href="https://wa.me/${WA_PHONE}?text=${msg}" target="_blank" rel="noopener noreferrer">طلب معلومات (عبر الوسيط)</a>
+            <a class="btn btn-primary" href="https://wa.me/${WA_PHONE}?text=${msg}" rel="noopener noreferrer">طلب معلومات (عبر الوسيط)</a>
           </article>
         `;
       }).join("");
+
+      bindYouTubeLinks(document);
     }
 
     function openFactory(name, desc) {
